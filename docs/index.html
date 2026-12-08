@@ -313,14 +313,14 @@
     </div>
 
     <!-- Bouncing scroll arrow: inline left avoids conflict with Tailwind v4's `translate` property -->
-    <div class="scroll-arrow absolute bottom-10 text-muted-foreground"
-         style="left: calc(50% - 12px);"
-         aria-hidden="true">
+    <a href="#services" class="scroll-arrow absolute bottom-10 text-muted-foreground"
+       style="left: 0; right: 0; margin: 0 auto; width: max-content; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; text-decoration: none; color: #5f5f6b;">
+      See how it works
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 5v14M19 12l-7 7-7-7"/>
       </svg>
-    </div>
+    </a>
   </section>
 
   <main>
@@ -1071,7 +1071,7 @@
         document.getElementById('lv-math').textContent = jt + ' new job' + (jobs === 1 ? '' : 's') + ' a month · ' + money(month) + ' a month';
         [job, leads, close].forEach(fill);
       }
-      [job, leads, close].forEach(function (el) { el.addEventListener('input', update); });
+      [job, leads, close].forEach(function (el) { el.addEventListener('input', function () { update(); try { localStorage.setItem('motionLeadCalc', JSON.stringify({ job: job.value, leads: leads.value, close: close.value })); } catch (e) {} }); });
       update();
     })();
   </script>

@@ -51,14 +51,23 @@
       border: 1px solid var(--border); background: var(--card); border-radius: 1.25rem; padding: 1rem 1.25rem;
     }
     .expect-num {
-      flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px;
+      flex-shrink: 0; width: 60px; height: 44px; border-radius: 14px; font-size: 1.3rem;
       display: flex; align-items: center; justify-content: center; font-weight: 700; color: #1a1a1a;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       background: linear-gradient(145deg, rgba(130,238,99,0.55) 0%, rgba(180,245,161,0.25) 40%, rgba(255,255,255,0.45) 100%);
       border: 1px solid rgba(130,238,99,0.6);
-      box-shadow: 0 4px 20px rgba(130,238,99,0.2), 0 1px 0 rgba(255,255,255,0.8) inset;
+      box-shadow: 0 4px 20px rgba(130,238,99,0.2), 0 1px 0 rgba(255,255,255,0.8) inset, 0 -1px 0 rgba(130,238,99,0.15) inset;
     }
     .expect-text { font-size: 0.95rem; font-weight: 500; color: var(--foreground); line-height: 1.4; }
-    .expect-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-foreground); text-align: center; margin-bottom: 1rem; }
+    .expect-label { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-foreground); text-align: center; margin-bottom: 1rem; }
+
+    /* Cost of waiting */
+    .wait-card { max-width: 56rem; margin: 0 auto 2.5rem; border-radius: 1.5rem; padding: 1.5rem 1.25rem; text-align: center; background: #161617; color: #f5f5f7; display: flex; flex-direction: column; gap: 0.35rem; }
+    .wait-tag { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #82ee63; }
+    .wait-big { font-size: 2.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .wait-sub { font-size: 1rem; color: #d4d4d8; line-height: 1.5; }
+    .wait-sub strong { color: #82ee63; }
+    @media (min-width: 768px) { .wait-card { padding: 1.75rem 2rem; } .wait-big { font-size: 3.2rem; } }
 
     /* Who you'll talk to */
     .talk-with { display: flex; align-items: center; justify-content: center; gap: 0.9rem; margin-top: 2.5rem; flex-wrap: wrap; text-align: left; }
@@ -118,7 +127,14 @@
         <div class="expect-step"><div class="expect-num">3</div><div class="expect-text"><strong>We map out what growth could look like.</strong> Where we'd start, how it scales, and whether we're the right fit.</div></div>
       </div>
 
-        <!-- LeadConnector booking widget. form_embed.js auto-resizes the iframe height. -->
+        <!-- Cost of waiting: uses the homepage calculator's numbers if the visitor set them -->
+      <div class="wait-card" aria-live="polite">
+        <span class="wait-tag" id="wait-tag">The cost of waiting</span>
+        <span class="wait-big" id="wait-big">$20,000</span>
+        <span class="wait-sub">in new jobs every month you go without a system. That's about <strong id="wait-week">$4,615</strong> for every week you wait.</span>
+      </div>
+
+      <!-- LeadConnector booking widget. form_embed.js auto-resizes the iframe height. -->
         <iframe
           src="https://api.leadconnectorhq.com/widget/bookings/discovery-motion"
           id="discovery-motion"
@@ -134,7 +150,7 @@
       <!-- Who you'll talk to -->
       <div class="talk-with">
         <div class="talk-faces">
-          <img src="../assets/images/parkerheadshot2.PNG" alt="Parker Harris">
+          <img src="../assets/images/parkerheadshot2.jpg" alt="Parker Harris">
           <img src="../assets/images/taylor-jackson.png" alt="Taylor Jackson">
         </div>
         <p>You'll talk with <strong>Parker or Taylor</strong>, the people who'd actually build and run your campaigns.</p>
@@ -157,5 +173,21 @@
     </p>
   </footer>
 
+  <script>
+    (function () {
+      var v = {};
+      try { v = JSON.parse(localStorage.getItem('motionLeadCalc') || '{}'); } catch (e) {}
+      var job = +v.job || 10000, leads = +v.leads || 10, close = +v.close || 20;
+      var month = job * leads * close / 100, week = month * 12 / 52;
+      var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+      if (v.job) document.getElementById('wait-tag').textContent = 'Based on your numbers';
+      document.getElementById('wait-week').textContent = money(week);
+      var big = document.getElementById('wait-big');
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { big.textContent = money(month); return; }
+      var t0 = null;
+      function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1400); big.textContent = money(month * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }
+      big.textContent = '$0'; requestAnimationFrame(step);
+    })();
+  </script>
 </body>
 </html>

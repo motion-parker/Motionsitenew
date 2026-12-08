@@ -356,7 +356,7 @@
           <div class="mx-track" id="mx-track">
             <div class="mx-rail" aria-hidden="true"><span id="mx-rail"></span></div>
           </div>
-          <span class="mx-hint">Tap a step to switch it off. The consultation and the job itself are your team.</span>
+          <span class="mx-hint">Tap a step to switch it off. Job and Paid are your team.</span>
         </div>
 
         <div class="mx-phone" aria-label="Sarah's phone">
@@ -888,8 +888,8 @@
         { name: 'CRM', full: 'CRM & Software', tiny: 'CRM', when: '8:01 PM', day: 'Tuesday · Bentonville', from: 'YOUR CRM · NEW LEAD', feed: 'Sarah M. · Bentonville, AR · Kitchen remodel · Source: Instagram ad.', story: 'Her lead lands in your CRM the second she submits: name, neighborhood, job and which ad brought her.', breaks: 'Her form lands in an inbox under 40 other emails. Nobody sees it until Thursday.', outcome: 'Full pipeline visibility, zero manual entry' },
         { name: 'Automations', tiny: 'Text', when: '8:02 PM', day: 'Tuesday · Bentonville', from: 'MESSAGES', feed: '"Hi Sarah, thanks for reaching out! Want to grab a time to talk kitchens?"', story: "Two minutes later she has a text from you, before she's looked at anyone else.", breaks: 'You call her back the next afternoon. She already booked someone else.', outcome: 'Pipeline moves without you' },
         { name: 'AI Assistant', tiny: 'AI', when: '9:47 PM', day: 'Tuesday · Bentonville', from: 'MESSAGES', feed: '"Yes, we do Saturdays! You’re booked: Sat 10:00 AM consult."', story: 'At 9:47 PM she asks if you do Saturdays. Your assistant answers in seconds and books her.', breaks: 'Her 9:47 PM question waits until morning. A competitor answered at 9:48.', outcome: "Runs your system even when you're offline" },
-        { biz: true, name: 'Consultation', tiny: 'Consult', when: '10:00 AM', day: 'Saturday · Bentonville', from: 'YOUR CRM · DEAL WON', feed: 'Consult with Sarah M. went great. Quote signed: $24,500 kitchen remodel.', story: "Saturday at 10 she's at the consult, already sold. You walk the kitchen, she signs the quote on the spot.", outcome: 'A sales call with a lead who already trusts you' },
-        { biz: true, name: 'Job done & paid', tiny: 'Paid', when: '3:40 PM', day: 'Job complete', from: 'PAYMENT RECEIVED', feed: 'Final payment: $24,500 from Sarah M. Kitchen remodel complete.', story: 'Six weeks later the kitchen is finished and the final payment hits your account.', outcome: 'Revenue in the bank' },
+        { biz: true, name: 'Consultation', short: 'Job', tiny: 'Job', when: '10:00 AM', day: 'Saturday · Bentonville', from: 'YOUR CRM · DEAL WON', feed: 'Consult with Sarah M. went great. Quote signed: $24,500 kitchen remodel.', story: "Saturday at 10 she's at the consult, already sold. You walk the kitchen, she signs the quote on the spot.", outcome: 'A sales call with a lead who already trusts you' },
+        { biz: true, name: 'Job done & paid', short: 'Paid', tiny: 'Paid', when: '3:40 PM', day: 'Job complete', from: 'PAYMENT RECEIVED', feed: 'Final payment: $24,500 from Sarah M. Kitchen remodel complete.', story: 'Six weeks later the kitchen is finished and the final payment hits your account.', outcome: 'Revenue in the bank' },
         { name: 'Email / SMS', tiny: 'Review', when: '6:12 PM', day: 'Job complete', from: 'MAIL', feed: '"Your kitchen is done! How did we do, Sarah?" ★★★★★ "Couldn’t be happier."', story: "The job's done and paid. An automatic review request goes out that day, and she leaves five stars.", breaks: "The job's done, then silence. She'd have left five stars, but nobody asked.", outcome: 'Consistent revenue from your list' }
       ];
       var N = STEPS.length, SPEED = 2200;
@@ -905,7 +905,7 @@
         b.className = 'mx-step' + (s.biz ? ' biz' : '');
         var dot = document.createElement('span'); dot.className = 'mx-dot';
         var lbl = document.createElement('span'); lbl.className = 'mx-lbl';
-        var lg = document.createElement('span'); lg.className = 'lg'; lg.textContent = s.name;
+        var lg = document.createElement('span'); lg.className = 'lg'; lg.textContent = s.short || s.name;
         var sm = document.createElement('span'); sm.className = 'sm'; sm.textContent = s.tiny;
         lbl.appendChild(lg); lbl.appendChild(sm); b.appendChild(dot); b.appendChild(lbl);
         if (s.biz) { b.setAttribute('aria-disabled', 'true'); b.setAttribute('aria-label', s.name + ': your team, always on'); }

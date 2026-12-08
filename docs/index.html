@@ -140,6 +140,30 @@
       #services .mx-n, #services .mx-end { animation: none; }
     }
 
+    /* ── Lead value calculator ── */
+    #calculator { padding: 112px 24px; }
+    #calculator .lv-wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+    #calculator .lv-card { width: 100%; box-sizing: border-box; margin-top: 22px; border-radius: 28px; background: #fff; border: 1px solid #ececf0; padding: 36px; display: flex; flex-direction: column; gap: 28px; text-align: left; box-shadow: 0 20px 60px rgba(22,22,23,.06); }
+    #calculator .lv-row { display: flex; flex-direction: column; gap: 12px; }
+    #calculator .lv-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    #calculator .lv-top label { font-size: 16px; font-weight: 600; color: #161617; }
+    #calculator .lv-val { font-size: 20px; font-weight: 600; color: #3a6600; font-variant-numeric: tabular-nums; }
+    #calculator input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 99px; background: linear-gradient(90deg, #82ee63 0%, #82ee63 var(--p, 50%), #ececf0 var(--p, 50%), #ececf0 100%); outline: none; margin: 10px 0; cursor: pointer; }
+    #calculator input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(145deg, rgba(130,238,99,.55) 0%, rgba(180,245,161,.25) 40%, rgba(255,255,255,.45) 100%), #fff; border: 1px solid rgba(130,238,99,.9); box-shadow: 0 4px 14px rgba(130,238,99,.4), 0 1px 0 rgba(255,255,255,.8) inset; }
+    #calculator input[type=range]::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(145deg, rgba(130,238,99,.55) 0%, rgba(180,245,161,.25) 40%, rgba(255,255,255,.45) 100%), #fff; border: 1px solid rgba(130,238,99,.9); box-shadow: 0 4px 14px rgba(130,238,99,.4); }
+    #calculator input[type=range]:focus-visible { outline: 2px solid #3a6600; outline-offset: 6px; }
+    #calculator .lv-result { border-radius: 22px; padding: 28px; text-align: center; background: linear-gradient(145deg, rgba(130,238,99,.4) 0%, rgba(180,245,161,.18) 45%, rgba(255,255,255,.6) 100%), #f1f5e8; border: 1px solid rgba(130,238,99,.6); display: flex; flex-direction: column; gap: 6px; }
+    #calculator .lv-big { font-size: 56px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; color: #161617; font-variant-numeric: tabular-nums; }
+    #calculator .lv-sub { font-size: 17px; color: #161617; font-weight: 500; }
+    #calculator .lv-math { font-size: 15px; color: #4a4a55; }
+    #calculator .lv-note { font-size: 15px; line-height: 1.55; color: #5f5f6b; max-width: 560px; }
+    @media (max-width: 767px) {
+      #calculator { padding: 72px 16px; }
+      #calculator .lv-card { padding: 22px 18px; gap: 22px; border-radius: 24px; }
+      #calculator .lv-result { padding: 22px 16px; }
+      #calculator .lv-big { font-size: 42px; }
+    }
+
     /* Scrolling client logo marquee */
     .logo-marquee {
       overflow: hidden;
@@ -370,6 +394,43 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         CALCULATOR — what new leads could be worth
+    ═══════════════════════════════════════════════════ -->
+    <section id="calculator" class="bg-background">
+      <div class="lv-wrap">
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #3a6600;">Run your numbers</div>
+        <h2 class="text-3xl md:text-6xl font-semibold pb-2 bg-gradient-to-br from-foreground to-foreground/60 bg-clip-text text-transparent" style="margin: 0; line-height: 1.08;">What could new leads <em>be worth?</em></h2>
+        <p class="text-lg md:text-xl text-muted-foreground" style="margin: 0; max-width: 600px;">Set the sliders for your business. This is what the new leads we bring in could add, on top of what you already make.</p>
+
+        <div class="lv-card">
+          <div class="lv-row">
+            <div class="lv-top"><label for="lv-job">Average job value</label><span class="lv-val" id="lv-job-out">$10,000</span></div>
+            <input type="range" id="lv-job" min="500" max="50000" step="500" value="10000">
+          </div>
+          <div class="lv-row">
+            <div class="lv-top"><label for="lv-leads">New leads a month</label><span class="lv-val" id="lv-leads-out">10</span></div>
+            <input type="range" id="lv-leads" min="2" max="60" step="1" value="10">
+          </div>
+          <div class="lv-row">
+            <div class="lv-top"><label for="lv-close">How many you close</label><span class="lv-val" id="lv-close-out">20%</span></div>
+            <input type="range" id="lv-close" min="5" max="60" step="5" value="20">
+          </div>
+          <div class="lv-result" aria-live="polite">
+            <span class="lv-big" id="lv-year">$240,000</span>
+            <span class="lv-sub">a year in new jobs</span>
+            <span class="lv-math" id="lv-math">2 new jobs a month · $20,000 a month</span>
+          </div>
+        </div>
+
+        <p class="lv-note">An estimate from your own numbers, not a promise. Lead volume depends on your market, your offer and your ad budget. We'll give you a real projection on the call.</p>
+        <a href="discovery-call/" class="btn-primary group px-8 py-4 border-2 border-transparent text-primary-foreground rounded-full inline-flex items-center gap-2 transition-all shadow-lg hover:shadow-xl" style="background: linear-gradient(145deg, #2c2c2e 0%, #161617 100%); margin-top: 8px;">
+          Book a Discovery Call
+          <svg class="arrow-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
       </div>
     </section>
 
@@ -614,6 +675,57 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════
+         TEAM
+    ═══════════════════════════════════════════════════ -->
+    <section id="team" class="py-32 px-6 bg-background">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Section heading -->
+        <div class="text-center mb-16 scroll-reveal">
+          <h2 class="text-3xl md:text-6xl font-semibold mb-6 pb-2 bg-gradient-to-br from-foreground to-foreground/60 bg-clip-text text-transparent">
+            Meet the team behind <span class="mobile-br"></span><em>your growth.</em>
+          </h2>
+          <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+            Real people who actually care about your results.
+          </p>
+        </div>
+
+        <!-- Team members -->
+        <div class="flex flex-col md:flex-row gap-8 justify-center items-center max-w-4xl mx-auto">
+
+          <!-- Parker Harris -->
+          <div class="team-card flex flex-col items-center scroll-reveal" style="transition-delay: 0s;">
+            <div class="team-photo w-72 h-72 rounded-3xl overflow-hidden mb-6 border-2 border-border">
+              <img src="assets/images/parkerheadshot2.PNG"
+                   alt="Parker Harris, Founder and Co-Owner of Motion Marketing"
+                   class="w-full h-full object-cover">
+            </div>
+            <div class="text-center">
+              <div class="font-semibold text-2xl mb-2">Parker Harris</div>
+              <div class="text-muted-foreground text-lg role-cycle" data-roles="Conversion Strategist|Funnel Architect|Follow-Up &amp; Nurture Expert|Founder">Conversion Strategist</div>
+              <div class="role-accent" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Taylor Jackson -->
+          <div class="team-card flex flex-col items-center scroll-reveal" style="transition-delay: 0.1s;">
+            <div class="team-photo w-72 h-72 rounded-3xl overflow-hidden mb-6 border-2 border-border">
+              <img src="assets/images/taylor-jackson.png"
+                   alt="Taylor Jackson, Co-Owner of Motion Marketing"
+                   class="w-full h-full object-cover">
+            </div>
+            <div class="text-center">
+              <div class="font-semibold text-2xl mb-2">Taylor Jackson</div>
+              <div class="text-muted-foreground text-lg role-cycle" data-roles="Meta Ads Specialist|Ad Psychology Expert|Creative Director|Co-Owner">Meta Ads Specialist</div>
+              <div class="role-accent" aria-hidden="true"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
          TESTIMONIALS — FAQ / Q&A cards
     ═══════════════════════════════════════════════════ -->
     <section id="faq" class="py-32 px-6 bg-background">
@@ -748,57 +860,6 @@
             }
           }
         </script>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════
-         TEAM
-    ═══════════════════════════════════════════════════ -->
-    <section id="team" class="py-32 px-6 bg-background">
-      <div class="max-w-7xl mx-auto">
-
-        <!-- Section heading -->
-        <div class="text-center mb-16 scroll-reveal">
-          <h2 class="text-3xl md:text-6xl font-semibold mb-6 pb-2 bg-gradient-to-br from-foreground to-foreground/60 bg-clip-text text-transparent">
-            Meet the team behind <span class="mobile-br"></span><em>your growth.</em>
-          </h2>
-          <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Real people who actually care about your results.
-          </p>
-        </div>
-
-        <!-- Team members -->
-        <div class="flex flex-col md:flex-row gap-8 justify-center items-center max-w-4xl mx-auto">
-
-          <!-- Parker Harris -->
-          <div class="team-card flex flex-col items-center scroll-reveal" style="transition-delay: 0s;">
-            <div class="team-photo w-72 h-72 rounded-3xl overflow-hidden mb-6 border-2 border-border">
-              <img src="assets/images/parkerheadshot2.PNG"
-                   alt="Parker Harris, Founder and Co-Owner of Motion Marketing"
-                   class="w-full h-full object-cover">
-            </div>
-            <div class="text-center">
-              <div class="font-semibold text-2xl mb-2">Parker Harris</div>
-              <div class="text-muted-foreground text-lg role-cycle" data-roles="Conversion Strategist|Funnel Architect|Follow-Up &amp; Nurture Expert|Founder">Conversion Strategist</div>
-              <div class="role-accent" aria-hidden="true"></div>
-            </div>
-          </div>
-
-          <!-- Taylor Jackson -->
-          <div class="team-card flex flex-col items-center scroll-reveal" style="transition-delay: 0.1s;">
-            <div class="team-photo w-72 h-72 rounded-3xl overflow-hidden mb-6 border-2 border-border">
-              <img src="assets/images/taylor-jackson.png"
-                   alt="Taylor Jackson, Co-Owner of Motion Marketing"
-                   class="w-full h-full object-cover">
-            </div>
-            <div class="text-center">
-              <div class="font-semibold text-2xl mb-2">Taylor Jackson</div>
-              <div class="text-muted-foreground text-lg role-cycle" data-roles="Meta Ads Specialist|Ad Psychology Expert|Creative Director|Co-Owner">Meta Ads Specialist</div>
-              <div class="role-accent" aria-hidden="true"></div>
-            </div>
-          </div>
-
-        </div>
       </div>
     </section>
 
@@ -986,6 +1047,28 @@
       }
       $('mx-run').addEventListener('click', run);
       render();
+    })();
+  </script>
+  <script>
+    // Lead value calculator: new revenue from new leads.
+    (function () {
+      var job = document.getElementById('lv-job'), leads = document.getElementById('lv-leads'), close = document.getElementById('lv-close');
+      if (!job) return;
+      var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+      function fill(el) { el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); }
+      function update() {
+        var j = +job.value, l = +leads.value, c = +close.value / 100;
+        var jobs = l * c, month = jobs * j;
+        document.getElementById('lv-job-out').textContent = money(j);
+        document.getElementById('lv-leads-out').textContent = l;
+        document.getElementById('lv-close-out').textContent = close.value + '%';
+        document.getElementById('lv-year').textContent = money(month * 12);
+        var jt = (Math.round(jobs * 10) / 10).toLocaleString('en-US');
+        document.getElementById('lv-math').textContent = jt + ' new job' + (jobs === 1 ? '' : 's') + ' a month · ' + money(month) + ' a month';
+        [job, leads, close].forEach(fill);
+      }
+      [job, leads, close].forEach(function (el) { el.addEventListener('input', update); });
+      update();
     })();
   </script>
 </body>

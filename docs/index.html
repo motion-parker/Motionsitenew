@@ -67,38 +67,71 @@
       transform: translateY(-4px);
     }
 
-    /* Service cards — staggered reveal, green glow on hover.
-       Delays are per-property so the reveal stays staggered while
-       hover responds instantly. */
-    #services .grid > div {
-      transition: opacity 0.6s ease-out, transform 0.6s ease-out,
-                  border-color 0.35s ease, box-shadow 0.35s ease;
+    /* ── Services: "Watch it work" phone simulator ── */
+    #services { padding: 112px 40px; }
+    #services .mx-grid { display: grid; grid-template-columns: minmax(0,1fr) 360px; grid-template-areas: "head phone" "cap phone" "pipe phone"; column-gap: 72px; row-gap: 28px; align-items: start; }
+    #services .mx-head { grid-area: head; display: flex; flex-direction: column; gap: 14px; }
+    #services .mx-phone { grid-area: phone; width: 360px; height: 720px; box-sizing: border-box; border: 10px solid #2c2c2e; border-radius: 56px; background: #161617; color: #f5f5f7; padding: 56px 18px 24px; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden; }
+    #services .mx-cap { grid-area: cap; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 200px; box-sizing: border-box; background: #fff; border: 1px solid #ececf0; transition: background .6s, border-color .6s; }
+    #services .mx-cap-tag, #services .mx-cap-foot { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #3a6600; }
+    #services .mx-cap-foot { font-size: 15px; letter-spacing: 0; text-transform: none; }
+    #services .mx-cap-text { font-size: 22px; line-height: 1.4; font-weight: 500; color: #161617; }
+    #services .mx-cap.lost { background: #fbeeee; border-color: #f3c9cb; }
+    #services .mx-cap.lost .mx-cap-tag, #services .mx-cap.lost .mx-cap-foot, #services .mx-cap.lost .mx-cap-text { color: #8f1d22; }
+    #services .mx-cap.won { background: #f1f5e8; border-color: #d7e8c4; }
+    #services .mx-pipe { grid-area: pipe; display: flex; flex-direction: column; gap: 10px; }
+    #services .mx-track { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); }
+    #services .mx-rail { position: absolute; left: 6.25%; right: 6.25%; top: 21px; height: 2px; background: #ececf0; }
+    #services .mx-rail span { display: block; height: 100%; width: 0; background: #3a6600; transition: width .6s cubic-bezier(.2,.8,.2,1), background .3s; }
+    #services .mx-step { all: unset; cursor: pointer; position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 2px 4px; min-height: 44px; text-align: center; }
+    #services .mx-step:focus-visible { outline: 2px solid #3a6600; outline-offset: 2px; border-radius: 8px; }
+    #services .mx-step.biz { cursor: default; }
+    #services .mx-dot { width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; background: #fff; border: 2px solid #d4d4d8; transition: all .5s cubic-bezier(.2,.8,.2,1); }
+    #services .mx-lbl { font-size: 12px; font-weight: 600; line-height: 1.25; color: #717182; transition: color .4s; }
+    #services .mx-lbl .sm { display: none; }
+    #services .mx-step.biz .mx-dot { border-color: #161617; }
+    #services .mx-step.off .mx-dot { border: 2px dashed #a1a1aa; }
+    #services .mx-step.off .mx-lbl { color: #a1a1aa; text-decoration: line-through; }
+    #services .mx-step.reached .mx-dot { background: #82ee63; border: 2px solid #3a6600; }
+    #services .mx-step.biz.reached .mx-dot { background: #161617; border-color: #161617; }
+    #services .mx-step.reached .mx-lbl { color: #161617; }
+    #services .mx-step.cur .mx-dot { box-shadow: 0 0 0 6px rgba(130,238,99,.35); }
+    #services .mx-step.lost .mx-dot { background: #b4232a; border: 2px solid #b4232a; box-shadow: 0 0 0 6px rgba(180,35,42,.2); }
+    #services .mx-step.lost .mx-lbl { color: #8f1d22; }
+    #services .mx-hint { font-size: 13px; color: #717182; text-align: center; }
+    #services .mx-run { min-height: 48px; padding: 0 24px; border-radius: 999px; border: 0; background: #161617; color: #fff; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+    #services .mx-run:focus-visible { outline: 2px solid #3a6600; outline-offset: 2px; }
+    #services .mx-clockwrap { text-align: center; display: flex; flex-direction: column; gap: 2px; }
+    #services .mx-day { font-size: 13px; color: #a1a1aa; }
+    #services .mx-clock { font-size: 64px; font-weight: 300; letter-spacing: -.02em; line-height: 1.05; }
+    #services .mx-bar { height: 4px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
+    #services .mx-bar span { display: block; height: 100%; width: 0; background: #82ee63; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+    #services .mx-stack { position: relative; height: 190px; }
+    #services .mx-idle { margin: 0; padding-top: 40px; font-size: 15px; line-height: 1.6; color: #a1a1aa; text-align: center; }
+    #services .mx-n { position: absolute; left: 0; right: 0; top: 0; height: 112px; box-sizing: border-box; transform-origin: top center; border-radius: 20px; padding: 14px 16px; background: #2c2c2e; display: flex; flex-direction: column; gap: 4px; overflow: hidden; transition: all .6s cubic-bezier(.2,.8,.2,1); animation: mxIn .6s cubic-bezier(.2,.8,.2,1); }
+    #services .mx-n-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #82ee63; }
+    #services .mx-n-text { font-size: 14px; line-height: 1.45; color: #f5f5f7; }
+    #services .mx-n.lost { background: #3b1416 !important; }
+    #services .mx-n.lost .mx-n-top { color: #f87171; }
+    #services .mx-n.lost .mx-n-text { color: #fecaca; }
+    #services .mx-end { margin-top: auto; border-radius: 20px; padding: 16px 18px; font-size: 15px; font-weight: 600; line-height: 1.45; text-align: center; background: #82ee63; color: #161617; animation: mxIn .6s cubic-bezier(.2,.8,.2,1); }
+    #services .mx-end.lost { background: #3b1416; color: #fecaca; }
+    @keyframes mxIn { from { opacity: 0; transform: translateY(-24px) scale(1.04); } }
+    @media (max-width: 860px) {
+      #services { padding: 64px 16px; }
+      #services .mx-grid { grid-template-columns: minmax(0,1fr); grid-template-areas: "head" "phone" "cap" "pipe"; row-gap: 14px; }
+      #services .mx-desk { display: none !important; }
+      #services .mx-phone { width: auto; height: 340px; border: 0; border-radius: 28px; padding: 20px 16px; gap: 10px; }
+      #services .mx-clock { font-size: 40px; }
+      #services .mx-stack { height: 150px; }
+      #services .mx-cap { padding: 16px 18px; min-height: 0; }
+      #services .mx-cap-text { font-size: 15px; }
+      #services .mx-lbl { font-size: 10px; }
+      #services .mx-lbl .lg { display: none; }
+      #services .mx-lbl .sm { display: inline; }
     }
-    #services .grid > div:nth-child(3n+1) { transition-delay: 0s,   0s,   0s, 0s; }
-    #services .grid > div:nth-child(3n+2) { transition-delay: 0.1s, 0.1s, 0s, 0s; }
-    #services .grid > div:nth-child(3n+3) { transition-delay: 0.2s, 0.2s, 0s, 0s; }
-    #services .grid > div:hover {
-      border-color: #82ee63;
-      box-shadow: 0 14px 36px rgba(130, 238, 99, 0.28);
-      transform: translateY(-4px);
-      transition-delay: 0s;
-      transition-duration: 0.35s;
-    }
-
-    /* Compact service cards on mobile — shorter, more horizontal */
-    @media (max-width: 767px) {
-      #services .grid { gap: 0.75rem; }
-      #services .grid > div { padding: 1.25rem 1.4rem; }
-      #services .grid > div > .flex { margin-bottom: 0.55rem; }
-      #services .grid > div > p { margin-bottom: 0.85rem; line-height: 1.5; }
-    }
-    /* Roomier service cards on desktop — bigger padding and type */
-    @media (min-width: 768px) {
-      #services .grid { gap: 1.75rem; }
-      #services .grid > div { padding: 2.5rem; }
-      #services .grid > div .font-semibold.text-lg { font-size: 1.3rem; }
-      #services .grid > div > p { font-size: 1rem; line-height: 1.7; }
-      #services .grid > div > .text-sm.font-medium { font-size: 0.95rem; }
+    @media (prefers-reduced-motion: reduce) {
+      #services .mx-n, #services .mx-end { animation: none; }
     }
 
     /* Scrolling client logo marquee */
@@ -157,78 +190,6 @@
       .logo-track { animation: none; }
     }
 
-    /* ── Stakes: Without / With toggle ── */
-    .stakes-toggle { display: inline-flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; }
-    .stakes-btn {
-      display: inline-flex; align-items: center; border-radius: 9999px;
-      font-size: 0.9rem; font-weight: 500; cursor: pointer; border: none; background: none;
-      position: relative; overflow: hidden; padding: 2.5px; flex-shrink: 0;
-      transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .stakes-btn:hover { transform: translateY(-1px); }
-    .stakes-btn:not(.active) {
-      background: var(--card);
-      border: 1px solid var(--border);
-    }
-    .stakes-btn:not(.active) .pill-label { color: var(--muted-foreground); }
-    .stakes-btn.active {
-      background: linear-gradient(145deg, rgba(130,238,99,0.55) 0%, rgba(180,245,161,0.25) 40%, rgba(255,255,255,0.45) 100%);
-      border: 1px solid rgba(130,238,99,0.6);
-      box-shadow: 0 4px 20px rgba(130,238,99,0.2), 0 1px 0 rgba(255,255,255,0.8) inset, 0 -1px 0 rgba(130,238,99,0.15) inset;
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    }
-    .stakes-btn .pill-label {
-      position: relative; z-index: 1; padding: 8px 20px; border-radius: 9999px;
-      display: inline-flex; align-items: center; white-space: nowrap; color: #1a1a1a;
-      transition: color 0.2s ease;
-    }
-    .stakes-btn.active .pill-label { color: #030213; }
-    .stakes-btn[data-state="without"].active {
-      background: linear-gradient(145deg, rgba(229,72,77,0.32) 0%, rgba(245,170,172,0.2) 40%, rgba(255,255,255,0.45) 100%);
-      border-color: rgba(229,72,77,0.45);
-      box-shadow: 0 4px 20px rgba(229,72,77,0.15), 0 1px 0 rgba(255,255,255,0.8) inset, 0 -1px 0 rgba(229,72,77,0.12) inset;
-    }
-    .stakes-btn[data-state="without"].active .pill-label { color: #8f1d22; }
-
-    /* Stacked states: both live in the same grid cell so height never jumps */
-    .stake-stack { display: grid; }
-    .stake-stack > * {
-      grid-area: 1 / 1;
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-    /* text-6xl sets line-height to 1, so with bg-clip-text the descenders
-       in "Running" and "hope" fall outside the span's paint box and clip. */
-    #stakes h2.stake-stack > span { padding-bottom: 0.12em; }
-    #stakes .is-with  { opacity: 0; transform: translateY(10px); pointer-events: none; }
-    #stakes.show-with .is-without { opacity: 0; transform: translateY(-10px); pointer-events: none; }
-    #stakes.show-with .is-with    { opacity: 1; transform: none; pointer-events: auto; }
-
-    .stake-card {
-      border-radius: 1.5rem; border: 1px solid var(--border); background: var(--card);
-      padding: 1.75rem; text-align: left;
-      transition: border-color 0.45s ease, box-shadow 0.45s ease, opacity 0.6s ease-out, transform 0.6s ease-out;
-    }
-    #stakes.show-with .stake-card {
-      border-color: rgba(130,238,99,0.7);
-      box-shadow: 0 14px 36px rgba(130,238,99,0.18);
-    }
-    .stake-card:nth-child(2) .stake-stack > * { transition-delay: 0.06s; }
-    .stake-card:nth-child(3) .stake-stack > * { transition-delay: 0.12s; }
-    .stake-card:nth-child(4) .stake-stack > * { transition-delay: 0.18s; }
-
-    .stake-chip {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 9999px;
-      margin-bottom: 1rem;
-    }
-    .stake-chip.lost { background: rgba(229,72,77,0.1); color: #b4232a; border: 1px solid rgba(229,72,77,0.25); }
-    .stake-chip.won  { background: rgba(130,238,99,0.18); color: #3a6600; border: 1px solid rgba(130,238,99,0.45); }
-    .stake-title { font-size: 1.15rem; font-weight: 600; color: var(--foreground); margin-bottom: 0.5rem; line-height: 1.35; }
-    .stake-body { font-size: 0.95rem; line-height: 1.65; color: var(--muted-foreground); }
-    @media (min-width: 768px) {
-      .stake-card { padding: 2.25rem; }
-      .stake-title { font-size: 1.3rem; }
-    }
   </style>
 
   <!-- JSON-LD LocalBusiness Schema -->
@@ -364,183 +325,42 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════
-         SERVICES — system breakdown cards
+         SERVICES — "Watch it work": one lead through the whole system
     ═══════════════════════════════════════════════════ -->
-    <section id="services" class="py-32 px-6 bg-background">
-      <div class="max-w-7xl mx-auto">
+    <section id="services" class="bg-background">
+      <div class="mx-grid" style="max-width: 1080px; margin: 0 auto;">
 
-        <!-- Section heading -->
-        <div class="text-center mb-16 scroll-reveal">
-          <h2 class="text-3xl md:text-6xl font-semibold mb-6 pb-2 bg-gradient-to-br from-foreground to-foreground/60 bg-clip-text text-transparent">
-            Six services. <em>One system.</em>
-          </h2>
-          <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Most businesses run these separately. We build them to work together.
-          </p>
-        </div>
-
-        <!-- Service cards grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-          <!-- 01 Meta Ads -->
-          <div class="p-8 rounded-3xl bg-card border border-border scroll-reveal">
-            <div class="flex items-center gap-3 mb-4">
-              <img src="assets/images/meta-logo.png" alt="Meta" width="18" height="18" class="shrink-0" style="opacity: 0.85;">
-              <div class="font-semibold text-lg text-foreground">Meta Ads</div>
-            </div>
-            <p class="text-sm leading-relaxed text-muted-foreground mb-8">
-              High-volume creative built to stop the scroll and speak directly to the customer you actually want. Every dollar has a job, tracked and watched daily so it keeps performing.
-            </p>
-            <div class="text-sm font-medium text-foreground">→ Qualified leads every week</div>
-          </div>
-
-          <!-- 02 Landing Pages & Funnels -->
-          <div class="p-8 rounded-3xl bg-card border border-border scroll-reveal">
-            <div class="flex items-center gap-3 mb-4">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-foreground shrink-0" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M6 7.5h12"/><path d="M10.5 19.3h3"/></svg>
-              <div class="font-semibold text-lg text-foreground">Landing Pages &amp; Funnels</div>
-            </div>
-            <p class="text-sm leading-relaxed text-muted-foreground mb-8">
-              Built to finish what the ad started. The same promise carried straight through, with one clear path to action and nothing in the way of it.
-            </p>
-            <div class="text-sm font-medium text-foreground">→ Every click has a next step</div>
-          </div>
-
-          <!-- 03 AI Automations -->
-          <div class="p-8 rounded-3xl bg-card border border-border scroll-reveal">
-            <div class="flex items-center gap-3 mb-4">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-foreground shrink-0" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M12 12v4"/></svg>
-              <div class="font-semibold text-lg text-foreground">Automations</div>
-            </div>
-            <p class="text-sm leading-relaxed text-muted-foreground mb-8">
-              Automated workflows that follow up, nurture, and convert without you lifting a finger. Less manual work, and more deals moving through your pipeline.
-            </p>
-            <div class="text-sm font-medium text-foreground">→ Pipeline moves without you</div>
-          </div>
-
-          <!-- 04 Email / SMS -->
-          <div class="p-8 rounded-3xl bg-card border border-border scroll-reveal">
-            <div class="flex items-center gap-3 mb-4">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-foreground shrink-0" aria-hidden="true"><path d="M20 11.5c0 4.1-3.6 7.5-8 7.5a9.6 9.6 0 0 1-2.6-.35L4 20.5l1.2-3.2A7.2 7.2 0 0 1 4 11.5C4 7.4 7.6 4 12 4s8 3.4 8 7.5Z"/></svg>
-              <div class="font-semibold text-lg text-foreground">Email / SMS</div>
-            </div>
-            <p class="text-sm leading-relaxed text-muted-foreground mb-8">
-              Email and text sequences that reach your audience at the right time with the right message. Automated, segmented, and built to drive action and repeat sales.
-            </p>
-            <div class="text-sm font-medium text-foreground">→ Consistent revenue from your list</div>
-          </div>
-
-          <!-- 05 CRM & Software -->
-          <div class="p-8 rounded-3xl bg-card border border-border scroll-reveal">
-            <div class="flex items-center gap-3 mb-4">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-foreground shrink-0" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2a3.6 3.6 0 0 1 6.4 0"/><path d="M15 10.5h3.5"/><path d="M15 14h3.5"/></svg>
-              <div class="font-semibold text-lg text-foreground">CRM &amp; Software</div>
-            </div>
-            <p class="text-sm leading-relaxed text-muted-foreground mb-8">
-              A custom CRM built for your business. Every lead drops in the second it arrives, tracked from first contact to close. No spreadsheets, no guessing where anyone stands.
-            </p>
-            <div class="text-sm font-medium text-foreground">→ Full pipeline visibility, zero manual entry</div>
-          </div>
-
-          <!-- 06 AI Assistant -->
-          <div class="p-8 rounded-3xl bg-card border border-border scroll-reveal">
-            <div class="flex items-center gap-3 mb-4">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-foreground shrink-0" aria-hidden="true"><path d="M12 3l1.9 5.6a2 2 0 0 0 1.5 1.3L21 12l-5.6 1.9a2 2 0 0 0-1.3 1.5L12 21l-1.9-5.6a2 2 0 0 0-1.5-1.3L3 12l5.6-1.9a2 2 0 0 0 1.3-1.5L12 3Z"/></svg>
-              <div class="font-semibold text-lg text-foreground">AI Assistant</div>
-            </div>
-            <p class="text-sm leading-relaxed text-muted-foreground mb-8">
-              A virtual assistant built into your CRM that manages leads and follow-ups behind the scenes. Another layer quietly working your system around the clock.
-            </p>
-            <div class="text-sm font-medium text-foreground">→ Runs your system even when you're offline</div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════
-         STAKES — Without / With toggle
-    ═══════════════════════════════════════════════════ -->
-    <section id="stakes" class="show-with py-32 px-6 bg-background">
-      <div class="max-w-5xl mx-auto">
-
-        <div class="text-center mb-10 scroll-reveal">
-          <h2 class="stake-stack text-3xl md:text-6xl font-semibold mb-6 pb-2">
-            <span aria-hidden="true" class="is-without bg-gradient-to-br from-foreground to-foreground/60 bg-clip-text text-transparent">Running your business<span class="mobile-br"></span> on <em>hope.</em></span>
-            <span class="is-with bg-gradient-to-br from-foreground to-foreground/60 bg-clip-text text-transparent" aria-hidden="false">Running your business<span class="mobile-br"></span> on a <em>system.</em></span>
-          </h2>
-          <div class="stake-stack text-xl text-muted-foreground max-w-2xl mx-auto">
-            <p class="is-without" aria-hidden="true">Hoping the phone rings. Hoping they remember to call back. Hoping next month is better than this one.</p>
-            <p class="is-with" aria-hidden="false">Leads every week. Every one followed up in minutes. You stop chasing work and start choosing it.</p>
+        <div class="mx-head">
+          <div class="mx-desk" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #3a6600;">Watch it work</div>
+          <h2 class="text-3xl md:text-6xl font-semibold pb-2 bg-gradient-to-br from-foreground to-foreground/60 bg-clip-text text-transparent" style="margin: 0; line-height: 1.08;">Six services. <em>One system.</em></h2>
+          <p class="mx-desk" style="margin: 0; font-size: 19px; line-height: 1.5; color: #717182; max-width: 520px;">Watch one Bentonville homeowner move through it, right on her phone. Then switch any service off and run it again to see where she's lost.</p>
+          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+            <button type="button" class="mx-run" id="mx-run"><svg width="13" height="13" viewBox="0 0 24 24" fill="#82ee63" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg><span id="mx-run-label">Send a lead through</span></button>
+            <span id="mx-count" style="font-size: 14px; color: #717182;">6 of 6 services on</span>
           </div>
         </div>
 
-        <div class="flex justify-center mb-12 scroll-reveal">
-          <div class="stakes-toggle" role="group" aria-label="Compare with and without a system">
-            <button type="button" class="stakes-btn" data-state="without" aria-pressed="false"><span class="pill-label">Without a system</span></button>
-            <button type="button" class="stakes-btn active" data-state="with" aria-pressed="true"><span class="pill-label">With Motion</span></button>
-          </div>
+        <div class="mx-cap" id="mx-cap" aria-live="polite">
+          <span class="mx-cap-tag" id="mx-cap-tag">Meet Sarah</span>
+          <span class="mx-cap-text" id="mx-cap-text">She's a Bentonville homeowner who wants a new kitchen. Press play and follow her from first scroll to five-star review.</span>
+          <span class="mx-cap-foot" id="mx-cap-foot">Tap any Motion step below to switch it off.</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="stake-card scroll-reveal">
-            <div class="stake-stack">
-              <div class="is-without" aria-hidden="true">
-                <span class="stake-chip lost"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Lead lost</span>
-                <div class="stake-title">Leads that go cold.</div>
-                <p class="stake-body">Someone fills out your form at 7pm. You call back the next afternoon. They already booked someone else.</p>
-              </div>
-              <div class="is-with" aria-hidden="false">
-                <span class="stake-chip won"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lead captured</span>
-                <div class="stake-title">Every lead, messaged in minutes.</div>
-                <p class="stake-body">The form comes in at 7pm. Automated SMS and email go out at 7:02, before they call anyone else.</p>
-              </div>
-            </div>
+        <div class="mx-pipe">
+          <div class="mx-track" id="mx-track">
+            <div class="mx-rail" aria-hidden="true"><span id="mx-rail"></span></div>
           </div>
+          <span class="mx-hint">Tap a step to switch it off. The consultation and the job itself are your team.</span>
+        </div>
 
-          <div class="stake-card scroll-reveal">
-            <div class="stake-stack">
-              <div class="is-without" aria-hidden="true">
-                <span class="stake-chip lost"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Budget wasted</span>
-                <div class="stake-title">Ad spend with nothing to show.</div>
-                <p class="stake-body">Clicks come in, the phone stays quiet, and you can't tell which part is broken.</p>
-              </div>
-              <div class="is-with" aria-hidden="false">
-                <span class="stake-chip won"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Budget working</span>
-                <div class="stake-title">Every dollar, accounted for.</div>
-                <p class="stake-body">Ads and landing pages built to match, tracked daily, so you know exactly what's working.</p>
-              </div>
-            </div>
+        <div class="mx-phone" aria-label="Sarah's phone">
+          <div class="mx-clockwrap">
+            <span class="mx-day" id="mx-day">Tuesday · Bentonville</span>
+            <span class="mx-clock" id="mx-clock">7:57</span>
           </div>
-
-          <div class="stake-card scroll-reveal">
-            <div class="stake-stack">
-              <div class="is-without" aria-hidden="true">
-                <span class="stake-chip lost"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Revenue missed</span>
-                <div class="stake-title">Past customers you never talk to.</div>
-                <p class="stake-body">Your cheapest source of new bookings is sitting in a list you haven't emailed once.</p>
-              </div>
-              <div class="is-with" aria-hidden="false">
-                <span class="stake-chip won"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Revenue recovered</span>
-                <div class="stake-title">Past customers, coming back.</div>
-                <p class="stake-body">Regular email and SMS campaigns turn your existing list into repeat bookings.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="stake-card scroll-reveal">
-            <div class="stake-stack">
-              <div class="is-without" aria-hidden="true">
-                <span class="stake-chip lost"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Growth stalled</span>
-                <div class="stake-title">The same ceiling, every year.</div>
-                <p class="stake-body">Busy months, slow months, repeat. Growth that depends on referrals and luck.</p>
-              </div>
-              <div class="is-with" aria-hidden="false">
-                <span class="stake-chip won"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Growth unlocked</span>
-                <div class="stake-title">Growth you can plan around.</div>
-                <p class="stake-body">Consistent leads every month, so you can hire, expand, and scale with confidence.</p>
-              </div>
-            </div>
+          <div class="mx-bar" aria-hidden="true"><span id="mx-bar"></span></div>
+          <div class="mx-stack" id="mx-stack">
+            <p class="mx-idle" id="mx-idle">Sarah's phone. Press play and watch it light up.</p>
           </div>
         </div>
 
@@ -1052,23 +872,121 @@
   <script src="assets/js/main.js"></script>
   <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6adc35c0aaa5b22d69bcaee1"></script>
   <script>
+    // Services: "Watch it work" — one lead moves through the whole system.
     (function () {
-      var section = document.getElementById('stakes');
-      if (!section) return;
-      var btns = section.querySelectorAll('.stakes-btn');
-      btns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var showWith = btn.dataset.state === 'with';
-          section.classList.toggle('show-with', showWith);
-          btns.forEach(function (b) {
-            var on = b === btn;
-            b.classList.toggle('active', on);
-            b.setAttribute('aria-pressed', on ? 'true' : 'false');
-          });
-          section.querySelectorAll('.is-with').forEach(function (el) { el.setAttribute('aria-hidden', showWith ? 'false' : 'true'); });
-          section.querySelectorAll('.is-without').forEach(function (el) { el.setAttribute('aria-hidden', showWith ? 'true' : 'false'); });
+      var root = document.getElementById('services');
+      if (!root || !document.getElementById('mx-track')) return;
+      var STEPS = [
+        { name: 'Meta Ads', tiny: 'Ads', when: '7:58 PM', day: 'Tuesday · Bentonville', from: 'INSTAGRAM · SPONSORED', feed: 'Your dream kitchen, built right here in Bentonville. See the before and after.', story: "Sarah's scrolling. Your ad shows her a kitchen like the one she wants, built right here in Bentonville, and she stops.", breaks: 'No ad, no Sarah. She books whoever showed up in her feed.', outcome: 'Qualified leads every week' },
+        { name: 'Landing Page', full: 'Landing Pages & Funnels', tiny: 'Page', when: '8:00 PM', day: 'Tuesday · Bentonville', from: 'SAFARI', feed: 'Form submitted in 34 seconds. "Thanks, Sarah! Check your texts."', story: 'She taps. The page picks up exactly where the ad left off: same promise, one short form.', breaks: 'The ad drops her on your homepage. Six menus, no next step. She closes the tab.', outcome: 'Every click has a next step' },
+        { name: 'CRM', full: 'CRM & Software', tiny: 'CRM', when: '8:01 PM', day: 'Tuesday · Bentonville', from: 'YOUR CRM · NEW LEAD', feed: 'Sarah M. · Bentonville, AR · Kitchen remodel · Source: Instagram ad.', story: 'Her lead lands in your CRM the second she submits: name, neighborhood, job and which ad brought her.', breaks: 'Her form lands in an inbox under 40 other emails. Nobody sees it until Thursday.', outcome: 'Full pipeline visibility, zero manual entry' },
+        { name: 'Automations', tiny: 'Text', when: '8:02 PM', day: 'Tuesday · Bentonville', from: 'MESSAGES', feed: '"Hi Sarah, thanks for reaching out! Want to grab a time to talk kitchens?"', story: "Two minutes later she has a text from you, before she's looked at anyone else.", breaks: 'You call her back the next afternoon. She already booked someone else.', outcome: 'Pipeline moves without you' },
+        { name: 'AI Assistant', tiny: 'AI', when: '9:47 PM', day: 'Tuesday · Bentonville', from: 'MESSAGES', feed: '"Yes, we do Saturdays! You’re booked: Sat 10:00 AM consult."', story: 'At 9:47 PM she asks if you do Saturdays. Your assistant answers in seconds and books her.', breaks: 'Her 9:47 PM question waits until morning. A competitor answered at 9:48.', outcome: "Runs your system even when you're offline" },
+        { biz: true, name: 'Consultation', tiny: 'Consult', when: '10:00 AM', day: 'Saturday · Bentonville', from: 'YOUR CRM · DEAL WON', feed: 'Consult with Sarah M. went great. Quote signed: $24,500 kitchen remodel.', story: "Saturday at 10 she's at the consult, already sold. You walk the kitchen, she signs the quote on the spot.", outcome: 'A sales call with a lead who already trusts you' },
+        { biz: true, name: 'Job done & paid', tiny: 'Paid', when: '3:40 PM', day: 'Job complete', from: 'PAYMENT RECEIVED', feed: 'Final payment: $24,500 from Sarah M. Kitchen remodel complete.', story: 'Six weeks later the kitchen is finished and the final payment hits your account.', outcome: 'Revenue in the bank' },
+        { name: 'Email / SMS', tiny: 'Review', when: '6:12 PM', day: 'Job complete', from: 'MAIL', feed: '"Your kitchen is done! How did we do, Sarah?" ★★★★★ "Couldn’t be happier."', story: "The job's done and paid. An automatic review request goes out that day, and she leaves five stars.", breaks: "The job's done, then silence. She'd have left five stars, but nobody asked.", outcome: 'Consistent revenue from your list' }
+      ];
+      var N = STEPS.length, SPEED = 2200;
+      var off = STEPS.map(function () { return false; });
+      var step = -1, lost = null, done = false, timer = null, played = false;
+      var $ = function (id) { return document.getElementById(id); };
+      var track = $('mx-track'), stack = $('mx-stack'), phone = root.querySelector('.mx-phone');
+      var cards = [], btns = [];
+
+      STEPS.forEach(function (s, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mx-step' + (s.biz ? ' biz' : '');
+        var dot = document.createElement('span'); dot.className = 'mx-dot';
+        var lbl = document.createElement('span'); lbl.className = 'mx-lbl';
+        var lg = document.createElement('span'); lg.className = 'lg'; lg.textContent = s.name;
+        var sm = document.createElement('span'); sm.className = 'sm'; sm.textContent = s.tiny;
+        lbl.appendChild(lg); lbl.appendChild(sm); b.appendChild(dot); b.appendChild(lbl);
+        if (s.biz) { b.setAttribute('aria-disabled', 'true'); b.setAttribute('aria-label', s.name + ': your team, always on'); }
+        b.addEventListener('click', function () {
+          if (s.biz) return;
+          off[i] = !off[i];
+          reset();
         });
+        track.appendChild(b); btns.push(b);
       });
+
+      function stop() { clearInterval(timer); timer = null; }
+      function reset() { stop(); step = -1; lost = null; done = false; cards.forEach(function (c) { c.remove(); }); cards = []; var e = phone.querySelector('.mx-end'); if (e) e.remove(); render(); }
+      function advance() {
+        var s = step + 1;
+        if (s >= N) { stop(); done = true; render(); return; }
+        step = s;
+        if (off[s]) { stop(); lost = s; done = true; }
+        var st = STEPS[s], L = lost === s;
+        var c = document.createElement('div'); c.className = 'mx-n' + (L ? ' lost' : '');
+        var top = document.createElement('span'); top.className = 'mx-n-top';
+        var a = document.createElement('span'); a.textContent = L ? 'MISSED' : st.from;
+        var w = document.createElement('span'); w.textContent = st.when;
+        top.appendChild(a); top.appendChild(w);
+        var t = document.createElement('span'); t.className = 'mx-n-text'; t.textContent = L ? st.breaks : st.feed;
+        c.appendChild(top); c.appendChild(t); stack.appendChild(c); cards.push(c);
+        render();
+      }
+      function run() {
+        reset(); played = true;
+        timer = setInterval(advance, SPEED);
+        advance();
+      }
+      function render() {
+        var won = done && lost === null;
+        btns.forEach(function (b, i) {
+          var s = STEPS[i];
+          b.classList.toggle('off', off[i]);
+          b.classList.toggle('reached', i <= step && lost !== i);
+          b.classList.toggle('lost', lost === i);
+          b.classList.toggle('cur', i === step && !done);
+          if (!s.biz) { b.setAttribute('aria-pressed', off[i] ? 'false' : 'true'); b.setAttribute('aria-label', (s.full || s.name) + (off[i] ? ': off' : ': on') + '. Tap to switch.'); }
+        });
+        var last = cards.length - 1;
+        cards.forEach(function (c, i) {
+          var k = last - i;
+          c.style.top = (k * 16) + 'px';
+          c.style.transform = 'scale(' + (1 - k * 0.05) + ')';
+          c.style.opacity = k === 0 ? 1 : k > 3 ? 0 : (0.75 - k * 0.15);
+          c.style.zIndex = 20 - k;
+          if (!c.classList.contains('lost')) c.style.background = k === 0 ? '#2c2c2e' : '#232325';
+        });
+        $('mx-idle').style.display = step < 0 ? '' : 'none';
+        var cs = step < 0 ? null : STEPS[Math.min(step, N - 1)];
+        $('mx-clock').textContent = cs ? cs.when.replace(/ (AM|PM)/, '') : '7:57';
+        $('mx-day').textContent = cs ? cs.day : 'Tuesday · Bentonville';
+        var fill = lost !== null ? lost : step < 0 ? -1 : Math.min(step, N - 1);
+        $('mx-bar').style.width = ((fill + 1) / N * 100) + '%';
+        $('mx-bar').style.background = lost !== null ? '#f87171' : '#82ee63';
+        $('mx-rail').style.width = (fill < 0 ? 0 : fill / (N - 1) * 100) + '%';
+        $('mx-rail').style.background = lost !== null ? '#b4232a' : '#3a6600';
+        var onCount = off.filter(function (x, i) { return !x && !STEPS[i].biz; }).length;
+        $('mx-count').textContent = onCount + ' of 6 services on';
+        $('mx-run-label').textContent = timer ? 'Watching…' : done ? 'Run it again' : 'Send a lead through';
+        var cap = $('mx-cap'), tag, text, foot;
+        cap.classList.toggle('lost', lost !== null); cap.classList.toggle('won', won);
+        if (lost !== null) { var ls = STEPS[lost]; tag = (ls.full || ls.name) + ' is off'; text = ls.breaks; foot = 'Lead lost. Turn it back on and run it again.'; }
+        else if (won) { tag = 'The whole system'; text = onCount === 6 ? 'One Bentonville homeowner. Six services. Booked, done, paid and reviewed, without you chasing anything.' : 'Booked.'; foot = 'Now switch one off and run it again.'; }
+        else if (step >= 0) { var ss = STEPS[step]; tag = (ss.biz ? 'Your team · ' : 'Motion · ') + (ss.full || ss.name); text = ss.story; foot = '→ ' + ss.outcome; }
+        else { tag = 'Meet Sarah'; text = "She's a Bentonville homeowner who wants a new kitchen. Press play and follow her from first scroll to five-star review."; foot = 'Tap any Motion step below to switch it off.'; }
+        $('mx-cap-tag').textContent = tag; $('mx-cap-text').textContent = text; $('mx-cap-foot').textContent = foot;
+        if (done && !phone.querySelector('.mx-end')) {
+          var e = document.createElement('div');
+          e.className = 'mx-end' + (lost !== null ? ' lost' : '');
+          e.textContent = lost !== null ? 'Lead lost at ' + STEPS[lost].name : 'Booked · Paid · 5 stars';
+          phone.appendChild(e);
+        }
+      }
+      $('mx-run').addEventListener('click', run);
+      render();
+      // Play once on its own the first time the phone scrolls into view.
+      if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        var io = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting && !played) { io.disconnect(); run(); }
+        }, { threshold: 0.6 });
+        io.observe(phone);
+      }
     })();
   </script>
 </body>

@@ -129,6 +129,9 @@
       #services .mx-lbl { font-size: 10px; }
       #services .mx-lbl .lg { display: none; }
       #services .mx-lbl .sm { display: inline; }
+      #services .mx-hint { font-size: 15px; line-height: 1.5; color: #5f5f6b; }
+      #system .text-sm.text-muted-foreground { font-size: 1rem; line-height: 1.6; }
+      #system .neon-pill-inner.text-sm { font-size: 0.95rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       #services .mx-n, #services .mx-end { animation: none; }
@@ -888,7 +891,7 @@
       ];
       var N = STEPS.length, SPEED = 2200;
       var off = STEPS.map(function () { return false; });
-      var step = -1, lost = null, done = false, timer = null, played = false;
+      var step = -1, lost = null, done = false, timer = null;
       var $ = function (id) { return document.getElementById(id); };
       var track = $('mx-track'), stack = $('mx-stack'), phone = root.querySelector('.mx-phone');
       var cards = [], btns = [];
@@ -929,7 +932,7 @@
         render();
       }
       function run() {
-        reset(); played = true;
+        reset();
         timer = setInterval(advance, SPEED);
         advance();
       }
@@ -980,13 +983,6 @@
       }
       $('mx-run').addEventListener('click', run);
       render();
-      // Play once on its own the first time the phone scrolls into view.
-      if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-        var io = new IntersectionObserver(function (entries) {
-          if (entries[0].isIntersecting && !played) { io.disconnect(); run(); }
-        }, { threshold: 0.6 });
-        io.observe(phone);
-      }
     })();
   </script>
 </body>

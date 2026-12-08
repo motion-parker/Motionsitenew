@@ -81,22 +81,22 @@
     #services .mx-cap.won { background: #f1f5e8; border-color: #d7e8c4; }
     #services .mx-pipe { grid-area: pipe; display: flex; flex-direction: column; gap: 10px; }
     #services .mx-track { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); }
-    #services .mx-rail { position: absolute; left: 6.25%; right: 6.25%; top: 21px; height: 2px; background: #ececf0; }
+    #services .mx-rail { position: absolute; left: 6.25%; right: 6.25%; top: 22px; height: 2px; background: #ececf0; }
     #services .mx-rail span { display: block; height: 100%; width: 0; background: #3a6600; transition: width .6s cubic-bezier(.2,.8,.2,1), background .3s; }
     #services .mx-step { all: unset; cursor: pointer; position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 2px 4px; min-height: 44px; text-align: center; }
     #services .mx-step:focus-visible { outline: 2px solid #3a6600; outline-offset: 2px; border-radius: 8px; }
     #services .mx-step.biz { cursor: default; }
-    #services .mx-dot { width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; background: #fff; border: 2px solid #d4d4d8; transition: all .5s cubic-bezier(.2,.8,.2,1); }
+    #services .mx-dot { width: 22px; height: 22px; border-radius: 50%; box-sizing: border-box; background: linear-gradient(145deg, rgba(130,238,99,.18) 0%, rgba(255,255,255,.9) 100%), #fff; border: 1px solid rgba(130,238,99,.4); box-shadow: 0 1px 0 rgba(255,255,255,.8) inset; transition: all .5s cubic-bezier(.2,.8,.2,1); }
     #services .mx-lbl { font-size: 12px; font-weight: 600; line-height: 1.25; color: #717182; transition: color .4s; }
     #services .mx-lbl .sm { display: none; }
-    #services .mx-step.biz .mx-dot { border-color: #161617; }
-    #services .mx-step.off .mx-dot { border: 2px dashed #a1a1aa; }
+    #services .mx-step.biz .mx-dot { background: linear-gradient(145deg, #4a4a4e 0%, #2c2c2e 45%, #161617 100%); border: 1px solid #161617; box-shadow: 0 1px 0 rgba(255,255,255,.25) inset; }
+    #services .mx-step.off .mx-dot { background: #fff; border: 2px dashed #a1a1aa; box-shadow: none; }
     #services .mx-step.off .mx-lbl { color: #a1a1aa; text-decoration: line-through; }
-    #services .mx-step.reached .mx-dot { background: #82ee63; border: 2px solid #3a6600; }
-    #services .mx-step.biz.reached .mx-dot { background: #161617; border-color: #161617; }
+    #services .mx-step.reached .mx-dot { background: linear-gradient(145deg, rgba(130,238,99,.55) 0%, rgba(180,245,161,.25) 40%, rgba(255,255,255,.45) 100%), #fff; border: 1px solid rgba(130,238,99,.9); box-shadow: 0 4px 14px rgba(130,238,99,.35), 0 1px 0 rgba(255,255,255,.8) inset, 0 -1px 0 rgba(130,238,99,.15) inset; transform: scale(1.12); }
+    #services .mx-step.biz.reached .mx-dot { background: linear-gradient(145deg, #4a4a4e 0%, #2c2c2e 45%, #161617 100%); border-color: #161617; box-shadow: 0 4px 14px rgba(22,22,23,.3), 0 1px 0 rgba(255,255,255,.25) inset; }
     #services .mx-step.reached .mx-lbl { color: #161617; }
-    #services .mx-step.cur .mx-dot { box-shadow: 0 0 0 6px rgba(130,238,99,.35); }
-    #services .mx-step.lost .mx-dot { background: #b4232a; border: 2px solid #b4232a; box-shadow: 0 0 0 6px rgba(180,35,42,.2); }
+    #services .mx-step.cur .mx-dot { box-shadow: 0 0 0 6px rgba(130,238,99,.3), 0 4px 14px rgba(130,238,99,.35), 0 1px 0 rgba(255,255,255,.8) inset; }
+    #services .mx-step.lost .mx-dot { background: linear-gradient(145deg, #e5484d 0%, #b4232a 60%, #8f1d22 100%); border: 1px solid #b4232a; box-shadow: 0 0 0 6px rgba(180,35,42,.18), 0 1px 0 rgba(255,255,255,.35) inset; }
     #services .mx-step.lost .mx-lbl { color: #8f1d22; }
     #services .mx-hint { font-size: 13px; color: #717182; text-align: center; }
     #services .mx-run { min-height: 48px; padding: 0 24px; border-radius: 999px; border: 0; background: #161617; color: #fff; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
@@ -129,6 +129,9 @@
       #services .mx-lbl { font-size: 10px; }
       #services .mx-lbl .lg { display: none; }
       #services .mx-lbl .sm { display: inline; }
+      #services .mx-head { align-items: center; text-align: center; }
+      #services .mx-head > div { justify-content: center; }
+      #services .mx-cap { align-items: center; text-align: center; }
       #services .mx-hint { font-size: 15px; line-height: 1.5; color: #5f5f6b; }
       #system .text-sm.text-muted-foreground { font-size: 1rem; line-height: 1.6; }
       #system .neon-pill-inner.text-sm { font-size: 0.95rem; }

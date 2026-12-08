@@ -68,6 +68,17 @@
     .wait-sub { font-size: 1rem; color: #d4d4d8; line-height: 1.5; }
     .wait-sub strong { color: #82ee63; }
     @media (min-width: 768px) { .wait-card { padding: 1.75rem 2rem; } .wait-big { font-size: 3.2rem; } }
+    .wait-toggle { align-self: center; margin-top: 0.6rem; min-height: 44px; padding: 0 1.2rem; border-radius: 999px; border: 1px solid rgba(130,238,99,.5); background: rgba(130,238,99,.12); color: #82ee63; font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    .wait-toggle:focus-visible, .wait-row input:focus-visible { outline: 2px solid #82ee63; outline-offset: 3px; }
+    .wait-form { display: flex; flex-direction: column; gap: 1rem; margin-top: 0.9rem; text-align: left; }
+    .wait-form[hidden] { display: none; }
+    .wait-row { display: flex; flex-direction: column; gap: 0.4rem; }
+    .wait-lbl { display: flex; justify-content: space-between; font-size: 1rem; color: #f5f5f7; font-weight: 500; }
+    .wait-lbl b { color: #82ee63; font-variant-numeric: tabular-nums; }
+    .wait-row input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 99px; margin: 10px 0; cursor: pointer; background: linear-gradient(90deg, #82ee63 0%, #82ee63 var(--p, 50%), #3a3a3e var(--p, 50%), #3a3a3e 100%); }
+    .wait-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(145deg, rgba(130,238,99,.55) 0%, rgba(180,245,161,.25) 40%, rgba(255,255,255,.45) 100%), #fff; border: 1px solid #82ee63; box-shadow: 0 4px 14px rgba(130,238,99,.4); }
+    .wait-row input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 1px solid #82ee63; }
+    .wait-note { font-size: 0.9rem; line-height: 1.5; color: #a1a1aa; text-align: center; }
 
     /* Who you'll talk to */
     .talk-with { display: flex; align-items: center; justify-content: center; gap: 0.9rem; margin-top: 2.5rem; flex-wrap: wrap; text-align: left; }
@@ -130,8 +141,15 @@
         <!-- Cost of waiting: uses the homepage calculator's numbers if the visitor set them -->
       <div class="wait-card" aria-live="polite">
         <span class="wait-tag" id="wait-tag">The cost of waiting</span>
-        <span class="wait-big" id="wait-big">$20,000</span>
-        <span class="wait-sub">in new jobs every month you go without a system. That's about <strong id="wait-week">$4,615</strong> for every week you wait.</span>
+        <span class="wait-big" id="wait-big">$60,000</span>
+        <span class="wait-sub">in jobs you won't book if you wait <strong id="wait-months">3 months</strong> to start. That's about <strong id="wait-week">$4,615</strong> for every week you put it off.</span>
+        <button type="button" class="wait-toggle" id="wait-toggle" aria-expanded="false" aria-controls="wait-form">Adjust for your business</button>
+        <div class="wait-form" id="wait-form" hidden>
+          <label class="wait-row"><span class="wait-lbl">Average job value <b id="wo-job">$10,000</b></span><input type="range" id="wi-job" min="500" max="50000" step="500" value="10000"></label>
+          <label class="wait-row"><span class="wait-lbl">New jobs a month you could take on <b id="wo-jobs">2</b></span><input type="range" id="wi-jobs" min="1" max="20" step="1" value="2"></label>
+          <label class="wait-row"><span class="wait-lbl">Months before you'd start <b id="wo-months">3</b></span><input type="range" id="wi-months" min="1" max="12" step="1" value="3"></label>
+          <span class="wait-note">An estimate from your own numbers, not a promise. We'll build a real projection with you on the call.</span>
+        </div>
       </div>
 
       <!-- LeadConnector booking widget. form_embed.js auto-resizes the iframe height. -->
@@ -174,19 +192,36 @@
   </footer>
 
   <script>
+    // Cost of waiting: job value x new jobs a month x months they'd wait.
+    // Works on its own; prefills from the homepage calculator if the visitor used it.
     (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var job = $('wi-job'), jobs = $('wi-jobs'), months = $('wi-months'), big = $('wait-big');
       var v = {};
       try { v = JSON.parse(localStorage.getItem('motionLeadCalc') || '{}'); } catch (e) {}
-      var job = +v.job || 10000, leads = +v.leads || 10, close = +v.close || 20;
-      var month = job * leads * close / 100, week = month * 12 / 52;
+      if (v.job) {
+        job.value = v.job;
+        jobs.value = Math.max(1, Math.min(20, Math.round(v.leads * v.close / 100)));
+        $('wait-tag').textContent = 'Based on your numbers';
+      }
       var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
-      if (v.job) document.getElementById('wait-tag').textContent = 'Based on your numbers';
-      document.getElementById('wait-week').textContent = money(week);
-      var big = document.getElementById('wait-big');
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { big.textContent = money(month); return; }
-      var t0 = null;
-      function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1400); big.textContent = money(month * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }
-      big.textContent = '$0'; requestAnimationFrame(step);
+      function update(animate) {
+        var monthly = +job.value * +jobs.value, total = monthly * +months.value, m = +months.value;
+        $('wo-job').textContent = money(+job.value); $('wo-jobs').textContent = jobs.value; $('wo-months').textContent = m;
+        $('wait-months').textContent = m + (m === 1 ? ' month' : ' months');
+        $('wait-week').textContent = money(monthly * 12 / 52);
+        [job, jobs, months].forEach(function (el) { el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); });
+        if (!animate) { big.textContent = money(total); return; }
+        var t0 = null;
+        (function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1400); big.textContent = money(total * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(performance.now());
+      }
+      [job, jobs, months].forEach(function (el) { el.addEventListener('input', function () { $('wait-tag').textContent = 'Based on your numbers'; update(false); }); });
+      $('wait-toggle').addEventListener('click', function () {
+        var f = $('wait-form'), open = f.hidden;
+        f.hidden = !open; this.setAttribute('aria-expanded', open ? 'true' : 'false');
+        this.textContent = open ? 'Hide' : 'Adjust for your business';
+      });
+      update(!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches));
     })();
   </script>
 </body>

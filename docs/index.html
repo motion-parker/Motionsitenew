@@ -134,7 +134,7 @@
       #services .mx-cap { align-items: center; text-align: center; }
       #services .mx-hint { font-size: 15px; line-height: 1.5; color: #5f5f6b; }
       #system .text-sm.text-muted-foreground { font-size: 1rem; line-height: 1.6; }
-      #system .neon-pill-inner.text-sm { font-size: 0.95rem; }
+      #system .neon-pill-inner.text-sm, #calculator .neon-pill-inner.text-sm { font-size: 0.95rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       #services .mx-n, #services .mx-end { animation: none; }
@@ -402,7 +402,11 @@
     ═══════════════════════════════════════════════════ -->
     <section id="calculator" class="bg-background">
       <div class="lv-wrap">
-        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #3a6600;">Run your numbers</div>
+        <div class="neon-pill-wrap" style="margin-bottom: 8px;">
+          <div class="neon-pill-inner text-sm text-muted-foreground">
+            Run your numbers
+          </div>
+        </div>
         <h2 class="text-3xl md:text-6xl font-semibold pb-2 bg-gradient-to-br from-foreground to-foreground/60 bg-clip-text text-transparent" style="margin: 0; line-height: 1.08;">What could new leads <em>be worth?</em></h2>
         <p class="text-lg md:text-xl text-muted-foreground" style="margin: 0; max-width: 600px;">Set the sliders for your business. This is what the new leads we bring in could add, on top of what you already make.</p>
 

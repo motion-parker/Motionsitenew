@@ -454,7 +454,6 @@ html{scroll-snap-type:y proximity}
 .ai{align-self:flex-end;font-size:10.5px;color:#8e8e93;margin-top:-4px}
 .later{display:none;flex-direction:column;gap:8px}
 #thread.late .later{display:flex}
-#thread.late .later .when{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
 #thread.late .l1{animation:up .45s .15s cubic-bezier(.2,.8,.2,1) both}
 #thread.late .l2{animation:up .45s .45s cubic-bezier(.2,.8,.2,1) both}
 #thread.late .l3{animation:up .45s .8s cubic-bezier(.2,.8,.2,1) both}
@@ -474,10 +473,10 @@ html{scroll-snap-type:y proximity}
 .quote .r{display:flex;justify-content:space-between;font-size:12.5px;color:#3c3c43;padding:5px 0;border-bottom:1px solid #f2f2f7}
 .quote .tot{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:#000;padding-top:9px}
 .sig{margin-top:12px;padding:12px 0 4px;border-top:1px dashed #d1d1d6;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.sig .ink{white-space:nowrap;font-family:"Mrs Saint Delafield","Brush Script MT",cursive;font-size:40px;line-height:1.25;color:#1a237e;padding:2px 6px 0 2px;clip-path:inset(-14px 100% -14px -4px)}
+.sig .ink{white-space:nowrap;min-width:0;font-family:"Mrs Saint Delafield","Brush Script MT",cursive;font-size:34px;line-height:1.25;color:#1a237e;padding:2px 6px 0 2px;clip-path:inset(-14px 100% -14px -4px)}
 .scr.on .sig .ink{animation:sign 1s .45s cubic-bezier(.45,0,.3,1) forwards}
 @keyframes sign{to{clip-path:inset(-14px -14px -14px -4px)}}
-.sig .lbl{font-size:12.5px;font-weight:600;color:#1f7a1f}
+.sig .lbl{flex:none;padding-left:10px;font-size:12.5px;font-weight:600;color:#1f7a1f}
 
 /* 7 paid */
 .paid{margin-top:16px;text-align:center;background:#fff;border-radius:22px;padding:26px 16px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
@@ -670,7 +669,6 @@ html{scroll-snap-type:y proximity}
           <div class="bub me a2">Hi Sarah, thanks for reaching out! Want to grab a time to talk kitchens?</div>
           <div class="bub them a3">Yes! That was fast.</div>
           <div class="later">
-            <div class="when">Today 9:47 PM</div>
             <div class="bub them l1">Do you do Saturdays?</div>
             <div class="bub me l2">We do! What time works best for you on Saturday?</div>
             <div class="bub them l3">Morning, maybe 10?</div>
@@ -1073,7 +1071,7 @@ const S = [
   ['Landing Page','Motion','8:00','The page keeps her.','She taps. The page picks up exactly where the ad left off: same promise, one short form. Done in 34 seconds.','Every click has a next step'],
   ['CRM','Motion','8:01','Nothing slips through.','Her lead lands in your CRM the second she submits: name, neighborhood, job and which ad brought her.','Full pipeline visibility, zero manual entry'],
   ['Automations','Motion','8:02','Texted in two minutes.',"Two minutes later she has a text from you, before she's looked at anyone else.",'Pipeline moves without you'],
-  ['AI Assistant','Motion','9:47','Booked while you sleep.','At 9:47 PM she asks if you do Saturdays. Your assistant answers in seconds, asks what time works for her and books it.',"Runs your system even when you're offline"],
+  ['AI Assistant','Motion','8:04','Booked in minutes.','She asks if you do Saturdays. Your assistant answers in seconds, asks what time works for her and books it, before she ever puts her phone down.',"Runs your system even when you're offline"],
   ['Consult','Your team','10:00',"She's already sold.","Saturday at 10 she's at the consult. You walk the kitchen, she signs the quote on the spot.",'A sales call with a lead who already trusts you'],
   ['Paid','Your team','3:40','Money in the bank.','Six weeks later the kitchen is finished and the final $24,500 payment hits your account.','Revenue in the bank'],
   ['Email / SMS','Motion','6:12','Five stars, automatically.',"The job's done. A review request goes out that day, and she leaves five stars.",'Consistent revenue from your list']

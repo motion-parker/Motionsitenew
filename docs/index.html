@@ -344,6 +344,33 @@ body{background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .igx-dock i.me{width:24px;height:24px;border-radius:50%;background:linear-gradient(145deg,#c7c7cc,#8e8e93)}
 .igx > *{flex:none}
 @media(max-width:960px){.igx .kit{aspect-ratio:5/4}}
+
+/* AI engine screen */
+.ae{background:#f2f2f7!important;justify-content:flex-start!important;padding:52px 14px 0!important;gap:10px!important}
+.ae p{margin:0}
+.ae-head{display:flex;align-items:flex-end;justify-content:space-between;padding:0 4px 4px}
+.ae-head small{display:block;font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#8e8e93}
+.ae-head h4{margin:2px 0 0;font-size:26px;font-weight:700;letter-spacing:-.02em;color:#000}
+.ae-av{width:32px;height:32px;border-radius:50%;background:#1d1d1f;display:grid;place-items:center;margin-bottom:3px}
+.ae-card{background:#fff;border-radius:18px;padding:12px 13px}
+.ae-lbl{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--c)}
+.ae-lbl i{width:18px;height:18px;border-radius:6px;background:var(--c);color:#fff;font-style:normal;font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.ae-lbl em{margin-left:auto;font-style:normal;font-weight:400;color:#8e8e93}
+.ae-big{margin-top:8px!important;font-size:14px;line-height:1.35;font-weight:500;color:#1d1d1f}
+.ae-big b{font-weight:700}
+.ae-bars{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+.ae-bars div{display:grid;grid-template-columns:42px 1fr 20px;align-items:center;gap:8px;font-size:11.5px;color:#6e6e73}
+.ae-bars i{display:block;height:8px;border-radius:99px;background:linear-gradient(var(--c),var(--c)) left/var(--w) 100% no-repeat,#f2f2f7}
+.ae-bars b{text-align:right;color:#1d1d1f;font-weight:600}
+.scr.on .ae-bars i{animation:aebar .9s .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes aebar{from{background-size:0 100%,auto}}
+.ae-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ae-num{margin-top:8px!important;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1;color:#000}
+.ae-sub{margin-top:5px!important;font-size:11.5px;line-height:1.3;color:#8e8e93}
+.ae-next{background:#1d1d1f;border-radius:18px;padding:13px}
+.ae-lbl.dark{color:#82ee63}
+.ae-next p{margin-top:6px!important;font-size:14px;line-height:1.35;font-weight:600;color:#fff}
+.ae-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;height:30px;padding:0 14px;border-radius:99px;background:#82ee63;color:#0b1a03;font-size:12.5px;font-weight:600}
 .fadeout{height:120px;background:linear-gradient(180deg,#fff,#f1f5e8)}
 .story,.finale .row{color:var(--ink2);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;letter-spacing:-.011em}
 .story h3{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.04em;line-height:1.04;text-wrap:balance;color:var(--ink)}
@@ -847,15 +874,32 @@ html{scroll-snap-type:y proximity}
   <div class="s-keys a2"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16"/></svg></i><i><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><circle cx="6" cy="6" r="1.8"/><circle cx="12" cy="6" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/><circle cx="6" cy="18" r="1.8"/><circle cx="12" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg></i><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></i><i class="end"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 9c-3.3 0-6.3 1-8.6 2.7-.5.4-.6 1.1-.3 1.6l1.5 2.2c.3.5 1 .7 1.6.4l2.6-1.2c.4-.2.7-.7.6-1.2l-.3-1.8c.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4l-.3 1.8c-.1.5.2 1 .6 1.2l2.6 1.2c.6.3 1.3.1 1.6-.4l1.5-2.2c.3-.5.2-1.2-.3-1.6C18.3 10 15.3 9 12 9z"/></svg></i></div>
   <div class="s-banner a4"><span>✓</span><div><b>Consult booked</b>Thu 4:30 PM · In-home estimate</div></div>
 </div>
-<div class="scr">
-  <div class="bgx" aria-hidden="true"><div class="g1"><div class="bhead"><b>Dashboard</b><span>Brasswood</span></div><div class="bx"><span><b>New leads this week</b>From search, ads and referrals</span><em>14</em></div><div class="bx"><span><b>Booked consults</b></span><em>6</em></div></div><div class="g2"><div class="bbars"><i style="height:35%"></i><i style="height:50%"></i><i style="height:44%"></i><i style="height:62%"></i><i style="height:70%"></i><i style="height:88%"></i></div><div class="bx"><span><b>Google rating</b>127 reviews</span><em>4.9</em></div></div></div>
-  <div class="apptop a1">Market report <span>Mon 6:00 AM</span></div>
-  <div class="s-rep a2">
-    <div class="s-reph"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="#82ee63"/></svg><b>Your AI engine</b><span>This week</span></div>
-    <div class="s-ins"><i class="wa">+14</i><div><b>Ozark Cabinet Works: 14 new reviews</b>You got 9 this week. Send a review push to recent jobs.</div></div>
-    <div class="s-ins"><i class="up">#1</i><div><b>You moved up for "kitchen remodel bentonville"</b>NWA Remodel Pros dropped from #2 to #6.</div></div>
-    <div class="s-ins"><i class="wa">+8%</i><div><b>Ozark Cabinet Works raised prices</b>Spotted on their site. Your quotes now come in under theirs.</div></div>
-    <div class="s-ins a3"><i class="go">→</i><div><b>Suggested: promote the island upgrade</b>Top question in competitor reviews this month.</div></div>
+<div class="scr ae">
+  <div class="ae-head a1"><div><small>Monday, Dec 16</small><h4>Your market</h4></div><span class="ae-av" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="#82ee63"/></svg></span></div>
+  <div class="ae-card a2">
+    <div class="ae-lbl" style="--c:#ff9500"><i>★</i>Reviews<em>This week</em></div>
+    <p class="ae-big">Ozark Cabinet Works got <b>14</b> new reviews. You got <b>9</b>.</p>
+    <div class="ae-bars">
+      <div><span>You</span><i style="--w:64%;--c:#82ee63"></i><b>9</b></div>
+      <div><span>Ozark</span><i style="--w:100%;--c:#c7c7cc"></i><b>14</b></div>
+    </div>
+  </div>
+  <div class="ae-duo a2">
+    <div class="ae-card">
+      <div class="ae-lbl" style="--c:#007aff"><i>↑</i>Ranking</div>
+      <p class="ae-num">#1</p>
+      <p class="ae-sub">kitchen remodel bentonville</p>
+    </div>
+    <div class="ae-card">
+      <div class="ae-lbl" style="--c:#af52de"><i>$</i>Pricing</div>
+      <p class="ae-num">+8%</p>
+      <p class="ae-sub">Ozark raised prices</p>
+    </div>
+  </div>
+  <div class="ae-next a3">
+    <div class="ae-lbl dark"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="#82ee63"/></svg>Next move</div>
+    <p>Send a review request to your last 10 jobs.</p>
+    <span class="ae-btn">Send now</span>
   </div>
 </div>
         </div></div>

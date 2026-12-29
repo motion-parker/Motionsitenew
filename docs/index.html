@@ -307,6 +307,7 @@ body{background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
 
 /* the story */
 :root{--vh:1vh}
+@supports (height:1lvh){:root{--vh:1lvh}}
 .story{position:relative;height:calc(var(--n) * 130 * var(--vh) + 100 * var(--vh))}
 html{scroll-snap-type:y proximity}
 .snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
@@ -423,7 +424,7 @@ html{scroll-snap-type:y proximity}
 .quote .r{display:flex;justify-content:space-between;font-size:12.5px;color:#3c3c43;padding:5px 0;border-bottom:1px solid #f2f2f7}
 .quote .tot{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:#000;padding-top:9px}
 .sig{margin-top:12px;padding:12px 0 4px;border-top:1px dashed #d1d1d6;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.sig .ink{font-family:"Mrs Saint Delafield","Brush Script MT",cursive;font-size:40px;line-height:1.25;color:#1a237e;padding:2px 6px 0 2px;clip-path:inset(-14px 100% -14px -4px)}
+.sig .ink{white-space:nowrap;font-family:"Mrs Saint Delafield","Brush Script MT",cursive;font-size:40px;line-height:1.25;color:#1a237e;padding:2px 6px 0 2px;clip-path:inset(-14px 100% -14px -4px)}
 .scr.on .sig .ink{animation:sign 1s .45s cubic-bezier(.45,0,.3,1) forwards}
 @keyframes sign{to{clip-path:inset(-14px -14px -14px -4px)}}
 .sig .lbl{font-size:12.5px;font-weight:600;color:#1f7a1f}
@@ -458,7 +459,7 @@ html{scroll-snap-type:y proximity}
 @media(max-width:960px){
   .stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;justify-items:center;align-items:start;padding-top:30px;gap:12px}
   .rail{display:none}
-  .phone{width:max(200px,min(272px,calc((100 * var(--vh) - 320px) * .53)));border-radius:46px;padding:8px}
+  .phone{width:max(200px,min(310px,calc((100 * var(--vh) - 300px) * .479)));border-radius:46px;padding:8px}
   .screen{border-radius:39px}
   .status{font-size:12.5px;line-height:15px}
   .status .ic{gap:4px;height:15px}
@@ -468,7 +469,7 @@ html{scroll-snap-type:y proximity}
   .cap h3{font-size:26px;margin-top:6px}
   .cap p{font-size:15.5px;margin:8px auto 0}
   .cap .out{align-self:center;margin-top:12px;font-size:13px}
-  .scr{zoom:.78}
+  .scr{zoom:var(--pz,.78)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.type{width:auto!important}.stars i{color:#ffcc00!important}}
 </style>
@@ -566,7 +567,7 @@ html{scroll-snap-type:y proximity}
   <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Follow one Bentonville homeowner from the first scroll to a five-star review. Just keep scrolling.</p>
 </header>
 
-<script>{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;r.style.setProperty("--vh",innerHeight*0.01+"px")};set();addEventListener("resize",set);}</script>
+<script>{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;requestAnimationFrame(()=>{const ph=document.querySelector(".story .phone");if(ph&&innerWidth<=960)r.style.setProperty("--pz",Math.min(.95,Math.max(.7,.78*ph.offsetWidth/233)).toFixed(3))})};set();addEventListener("resize",set);addEventListener("load",()=>{w=0;set()});}</script>
 <section class="story" id="story" aria-label="One lead moving through the Motion system">
   <div class="stick g">
     <ol class="rail" id="rail"></ol>
@@ -1047,7 +1048,7 @@ function show(i){
   clock.textContent = S[i][2];
 }
 function onScroll(){
-  const r = story.getBoundingClientRect(), span = r.height - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vh')) * 100 || innerHeight);
+  const r = story.getBoundingClientRect(), span = r.height - (document.querySelector('.story .stick').offsetHeight || innerHeight);
   const p = Math.max(0, Math.min(.9999, -r.top / span));
   show(Math.floor(p * N));
 }
@@ -1085,7 +1086,7 @@ function show(i){
   clk.textContent = S[i][1];
 }
 function onScroll(){
-  const r = root.getBoundingClientRect(), span = r.height - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vh')) * 100 || innerHeight);
+  const r = root.getBoundingClientRect(), span = r.height - (document.querySelector('.story .stick').offsetHeight || innerHeight);
   show(Math.floor(Math.max(0, Math.min(.9999, -r.top / span)) * N));
 }
 addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll);

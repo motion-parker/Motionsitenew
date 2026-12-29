@@ -271,9 +271,8 @@ body{background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
 
 /* FAQ wheel */
 .fw{position:relative;max-width:720px;margin:0 auto}
-.fw-view{position:relative;height:328px;overflow-y:hidden;scroll-snap-type:y mandatory;overscroll-behavior:auto;scrollbar-width:none;perspective:900px;outline:none;-webkit-mask-image:linear-gradient(transparent 0,#000 34%,#000 66%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 34%,#000 66%,transparent 100%)}
+.fw-view{position:relative;height:328px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;perspective:900px;outline:none;-webkit-mask-image:linear-gradient(transparent 0,#000 34%,#000 66%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 34%,#000 66%,transparent 100%)}
 .fw-view::-webkit-scrollbar{display:none}
-.fw-view.live{overflow-y:auto}
 .fw-view:focus-visible{outline:2px solid #82ee63;outline-offset:4px;border-radius:24px}
 .fw-list{padding:132px 0;transform-style:preserve-3d}
 .fw-i{height:64px;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:0 20px;text-align:center;cursor:pointer;transform-origin:50% 50%;will-change:transform,opacity;user-select:none;-webkit-user-select:none}
@@ -915,11 +914,6 @@ html{scroll-snap-type:y proximity}
             const n = Math.max(0, Math.min(Q.length - 1, cur + (e.key === 'ArrowDown' ? 1 : -1)));
             view.scrollTo({ top: n * H(), behavior: 'smooth' });
           });
-          function arm(){
-            const r = view.getBoundingClientRect(), mid = r.top + r.height / 2;
-            view.classList.toggle('live', Math.abs(mid - innerHeight / 2) < innerHeight * 0.14);
-          }
-          addEventListener('scroll', arm, {passive:true}); addEventListener('resize', arm); arm();
           draw();
         }
         </script>

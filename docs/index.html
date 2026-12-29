@@ -120,8 +120,12 @@ body{background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .intro .neon-pill-inner{background:#fff}
 @media(min-width:769px){#calculator .lv-wrap h2{width:min(1120px,calc(100vw - 48px));max-width:none}}
 #calculator .lv-val{color:transparent;background:linear-gradient(135deg,#030213 0%,rgba(3,2,19,.6) 100%);-webkit-background-clip:text;background-clip:text}
-.cta-neon{padding:2px;box-shadow:none}
-.cta-neon > a{position:relative;z-index:1;white-space:nowrap;box-shadow:none!important;background:#1a1a1c!important}
+.cta-ring{position:relative;display:inline-flex;border-radius:999px}
+.cta-ring .ring{position:absolute;inset:0;border-radius:999px;padding:2px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.cta-ring .ring i{position:absolute;top:50%;left:50%;width:400%;height:400%;background:conic-gradient(#0000 0deg,#82ee63 35deg,#b4f5a1 70deg,#82ee63 105deg,#0000 150deg);transform:translate(-50%,-50%);animation:ctaspin 2s linear infinite}
+@keyframes ctaspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.cta-ring > a{position:relative;white-space:nowrap;background:transparent!important;box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.cta-ring .ring i{animation:none}}
 
 /* ── search story ── */
 .story .scr em{font-family:inherit;font-style:normal;letter-spacing:normal}
@@ -1011,7 +1015,7 @@ html{scroll-snap-type:y proximity}
 
             <!-- CTA Buttons -->
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <span class="neon-pill-wrap cta-neon"><a href="discovery-call/"
+              <span class="cta-ring"><span class="ring" aria-hidden="true"><i></i></span><a href="discovery-call/"
                  class="btn-primary group px-8 py-4 border-2 border-transparent rounded-full flex items-center gap-2 transition-all "
                  style="background:#1f1f21; color:#fff; border-color:transparent; box-shadow:none;">
                 Book a Discovery Call

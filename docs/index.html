@@ -307,9 +307,9 @@ body{background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
 
 /* the story */
 :root{--vh:1vh}
-.story{position:relative;height:calc(var(--n) * 120 * var(--vh) + 100 * var(--vh))}
+.story{position:relative;height:calc(var(--n) * 130 * var(--vh) + 100 * var(--vh))}
 html{scroll-snap-type:y proximity}
-.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
+.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
 .stick{position:sticky;top:0;height:calc(100 * var(--vh));display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);max-width:1240px;margin:0 auto}
 .rail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;justify-self:end;width:min(260px,100%)}
 .rail li{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:15px;font-weight:500;color:#a6ab9c;transition:color .4s}
@@ -1032,7 +1032,7 @@ const S = [
 ];
 const N = S.length, story = document.getElementById('story');
 story.style.setProperty('--n', N);
-for (let i = 0; i < N; i++) { const m = document.createElement('i'); m.className = 'snap'; m.style.top = `calc(${i} * 120 * var(--vh) + ${i === 0 ? 0 : 60} * var(--vh))`; story.appendChild(m); }
+for (let i = 0; i < N; i++) { const m = document.createElement('i'); m.className = 'snap'; m.style.top = `calc(${i} * 130 * var(--vh) + 65 * var(--vh))`; story.appendChild(m); }
 const scr = [...story.querySelectorAll('.scr')], MAP = [0,1,2,3,3,4,5,6], thread = document.getElementById('thread');
 document.getElementById('rail').innerHTML = S.map((s,i) => `<li class="${i===5?'team':''}"><i></i>${s[0]}<span>${s[1]==='Motion'?'':s[1]}</span></li>`).join('');
 document.getElementById('copy').innerHTML = S.map((s,i) => `<div class="cap"><small><b>${s[0]}</b></small><h3>${s[3]}</h3><p>${s[4]}</p><span class="out">→ ${s[5]}</span></div>`).join('');
@@ -1047,7 +1047,7 @@ function show(i){
   clock.textContent = S[i][2];
 }
 function onScroll(){
-  const r = story.getBoundingClientRect(), span = r.height - innerHeight;
+  const r = story.getBoundingClientRect(), span = r.height - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vh')) * 100 || innerHeight);
   const p = Math.max(0, Math.min(.9999, -r.top / span));
   show(Math.floor(p * N));
 }
@@ -1072,7 +1072,7 @@ const S = [
 ];
 const N = S.length;
 root.style.setProperty('--n', N);
-for (let i = 0; i < N; i++) { const m = document.createElement('i'); m.className = 'snap'; m.style.top = `calc(${i} * 120 * var(--vh) + ${i === 0 ? 0 : 60} * var(--vh))`; root.appendChild(m); }
+for (let i = 0; i < N; i++) { const m = document.createElement('i'); m.className = 'snap'; m.style.top = `calc(${i} * 130 * var(--vh) + 65 * var(--vh))`; root.appendChild(m); }
 root.querySelector('.rail').innerHTML = S.map(s => `<li><i></i>${s[0]}</li>`).join('');
 root.querySelector('.copy').innerHTML = S.map(s => `<div class="cap"><small><b>${s[0]}</b></small><h3>${s[2]}</h3><p>${s[3]}</p><span class="out">→ ${s[4]}</span></div>`).join('');
 const scr = [...root.querySelectorAll('.scr')], rail = [...root.querySelectorAll('.rail li')], caps = [...root.querySelectorAll('.cap')], clk = root.querySelector('.clk');
@@ -1085,7 +1085,7 @@ function show(i){
   clk.textContent = S[i][1];
 }
 function onScroll(){
-  const r = root.getBoundingClientRect(), span = r.height - innerHeight;
+  const r = root.getBoundingClientRect(), span = r.height - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vh')) * 100 || innerHeight);
   show(Math.floor(Math.max(0, Math.min(.9999, -r.top / span)) * N));
 }
 addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll);

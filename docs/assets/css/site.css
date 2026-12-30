@@ -913,3 +913,4 @@ section.mo-darkhero + .mo-sec > .mo-svd:first-child{padding-top:88px!important}
 .mo-nap{margin-bottom:8px}
 .mo-nap a{color:inherit;text-decoration:none;font-weight:500}
 .mo-nap a:hover{color:#030213}
+.fw-i .fw-a{display:none}

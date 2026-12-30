@@ -971,3 +971,8 @@ section.mo-clients{position:relative;padding:46px 24px 48px!important;background
 
 /* dark homepage sections: faint isometric cube texture, calmer in the middle where the text sits */
 #clients,#who,#plan{background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(31,31,33,.75) 0%,rgba(31,31,33,.45) 55%,rgba(31,31,33,0) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 64.67L0 48.5V16.17L28 0l28 16.17V48.5L28 64.67V97M28 32.33v32.34M28 32.33L0 16.17M28 32.33l28-16.16M0 80.83V97M0 0v16.17M56 80.83V97M56 0v16.17M0 80.83l28-16.16M56 80.83L28 64.67' fill='none' stroke='%23fff' stroke-opacity='.075' stroke-width='1'/%3E%3C/svg%3E") center top/56px 97px,linear-gradient(180deg,#2c2c2e 0%,#161617 100%)!important}
+
+/* "What we do" numbers, top right of each widget */
+.mo-svcs4 .mo-num{position:absolute;top:26px;right:32px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:36px;line-height:1;color:#2c2c2e}
+.mo-svcs4 .mo-svc h3{padding-right:44px}
+@media(max-width:899px){.mo-svcs4 .mo-num{top:16px;right:20px;font-size:28px}}

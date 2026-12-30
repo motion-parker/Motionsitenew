@@ -771,3 +771,7 @@ section.mo-darkhero + .mo-sec > .mo-svd:first-child{padding-top:88px!important}
 .mo-legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
 .mo-legend i.r{background:#1d1d1f}.mo-legend i.c{background:rgba(130,238,99,.5)}.mo-legend i.s{background:#d1d1d6}
 @media(max-width:899px){.mo-mcal{gap:4px}.mo-mcal .d{min-height:46px;padding:5px;border-radius:9px}.mo-mcal .d i{font-size:0}.mo-mcal .d.on::after{content:"";position:absolute;left:6px;bottom:7px;width:8px;height:8px;border-radius:50%;background:currentColor}.mo-mcal .d.r::after{color:#82ee63}.mo-mcal .d.c::after{color:#3a6600}.mo-mcal .d.s::after{color:#8e8e93}}
+/* fourth post type: photo post (before and afters) */
+.mo-mcal .d.p{background:#82ee63}.mo-mcal .d.p em{color:#1f3a0a}.mo-mcal .d.p i{color:#0b1a03}
+.mo-legend i.p{background:#82ee63}
+@media(max-width:899px){.mo-mcal .d.p::after{color:#0b1a03}}

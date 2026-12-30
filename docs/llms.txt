@@ -14,7 +14,7 @@ Local service businesses that want a steady, predictable flow of customers, such
 
 ## Key pages
 
-- [Home](https://www.motionmarketing.agency/): Overview of the system and the three packages
+- [Home](https://www.motionmarketing.agency/): Overview of what we do, who we are and how it works
 - [Services](https://www.motionmarketing.agency/services/): Strategy, Meta ads, websites, CRM and follow-up, the AI assistant and search, explained one by one
 - [About](https://www.motionmarketing.agency/about/): Who we are, what we believe and how we work
 - [Book a discovery call](https://www.motionmarketing.agency/discovery-call/): Free call to see which package fits

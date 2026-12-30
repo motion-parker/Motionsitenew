@@ -542,9 +542,9 @@ body{background:#f1f5e8!important}
 #who.mo-white .team-card .role-cycle{color:#a1a1a6}
 #who.mo-white .team-photo{border-color:rgba(255,255,255,.12)!important}
 #who.mo-white .btn-primary{background:#fff!important;color:#030213!important}
-#who.mo-white .mo-logos p{color:#a1a1a6}
-#who.mo-white .mo-ltrack img{filter:grayscale(1) invert(1) contrast(.9)!important;mix-blend-mode:screen!important;opacity:.7}
-#who.mo-white .mo-ltrack img:hover{opacity:1}
+.mo-clients .mo-logos p{color:#a1a1a6}
+.mo-clients .mo-ltrack img{filter:grayscale(1) invert(1) contrast(.9)!important;mix-blend-mode:screen!important;opacity:.7}
+.mo-clients .mo-ltrack img:hover{opacity:1}
 #plan.mo-white .neon-pill-inner{background:#202022!important}
 #plan.mo-white .mo-step b{background:#1d1d1f;color:#fff;box-shadow:0 0 0 8px #252527}
 
@@ -554,7 +554,7 @@ body{background:#f1f5e8!important}
 
 /* ══ Sage to dark fades, real spacing, ticker back on sage ══ */
 /* ticker is sage again */
-.mo-tickband,#plan + .mo-tickband{background:#f1f5e8!important}
+.mo-tickband,#plan + .mo-tickband,#who + .mo-tickband{background:#f1f5e8!important}
 .mo-tickband .mo-track span{color:#030213!important}
 /* normal breathing room (undo the tight spacing that was paired with the old fades) */
 section.mo-sec{padding-top:112px!important;padding-bottom:112px!important}
@@ -925,3 +925,49 @@ section.mo-darkhero + .mo-sec > .mo-svd:first-child{padding-top:88px!important}
 .mo-glass::before{content:"";position:absolute;inset:3px 8px auto;height:40%;border-radius:50% 50% 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,0));pointer-events:none}
 .mo-glass svg{position:relative}
 .mo-glass:hover{transform:translateY(-2px) scale(1.04);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(3,2,19,.06),0 0 0 1px rgba(130,238,99,.7),0 10px 24px rgba(3,2,19,.14)}
+
+/* client logo band under the hero: dark strip with a liquid-glass rail along the top and bottom */
+section.mo-clients{position:relative;padding:46px 24px 48px!important;background:linear-gradient(180deg,#2c2c2e 0%,#161617 100%);overflow:hidden}
+.mo-clients .mo-logos{margin-top:0}
+.mo-clients::before,.mo-clients::after,#who::before,#who::after,#plan::before,#plan::after{content:"";display:block!important;position:absolute;left:0;right:0;height:10px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.75) 22%,rgba(255,255,255,0) 44%,rgba(255,255,255,.5) 72%,rgba(255,255,255,0) 100%),linear-gradient(180deg,#e3e6de 0%,#b9bdb5 45%,#8f938c 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.18)}
+.mo-clients::before,#who::before,#plan::before{top:0}
+.mo-clients::after,#who::after,#plan::after{top:auto;bottom:0;transform:scaleY(-1)}
+@media(max-width:767px){section.mo-clients{padding:36px 20px 38px!important}.mo-clients p{font-size:13px}.mo-clients::before,.mo-clients::after,#who::before,#who::after,#plan::before,#plan::after{height:7px}}
+
+/* homepage "What we do": four widgets, two by two */
+@media(min-width:900px){.mo-svcs4{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}.mo-svcs4 .mo-svc{padding:36px}.mo-svcs4 .mo-svc h3{margin-top:24px!important;font-size:26px}.mo-svcs4 .mo-svc p{font-size:17px}}
+@media(max-width:899px){.mo-svcs4{margin-top:20px}.mo-svcs4 .mo-svc>div{display:contents}.mo-svcs4 .mo-svc h3{grid-column:2;margin:0!important;font-size:19px}.mo-svcs4 .mo-svc p{grid-column:1/-1;grid-row:2;margin-top:14px;font-size:16px}}
+@media(max-width:767px){section#services.mo-sec{padding-top:64px!important;padding-bottom:64px!important}}
+/* no icons, dark gray outline matching the logo band */
+.mo-svcs4 .mo-svc{border:3px solid transparent;background:radial-gradient(ellipse 62% 105% at 100% 100%,rgba(95,184,63,.26),rgba(110,205,80,.12) 42%,rgba(130,238,99,.03) 75%,rgba(130,238,99,0) 100%) padding-box,linear-gradient(#f4f8ec,#f4f8ec) padding-box,linear-gradient(145deg,#77777c 0%,#2c2c2e 45%,#161617 100%) border-box}
+@media(min-width:900px){.mo-svcs4 .mo-svc h3{margin:0 0 10px!important}}
+@media(max-width:899px){.mo-svcs4 .mo-svc{grid-template-columns:1fr}.mo-svcs4 .mo-svc h3{grid-column:1}.mo-svcs4 .mo-svc p{margin-top:8px}}
+
+/* hero: soft green light drifting behind the headline. Radial gradients, not filter:blur, and only transform animates, so it stays smooth on phones */
+.mo-aura{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#hero>.mo-aura~div{position:relative;z-index:1}
+/* keeps the middle calm so the headline and the green word stay easy to read */
+.mo-aura::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 52% 46% at 50% 50%,rgba(241,245,232,.92) 0%,rgba(241,245,232,.78) 45%,rgba(241,245,232,0) 100%)}
+@media(max-width:767px){.mo-aura::after{background:radial-gradient(ellipse 78% 36% at 50% 46%,rgba(241,245,232,.9) 0%,rgba(241,245,232,.72) 50%,rgba(241,245,232,0) 100%)}}
+.mo-aura i{position:absolute;display:block;border-radius:50%;will-change:transform}
+.mo-aura i:nth-child(1){width:900px;height:760px;left:-300px;top:-180px;background:radial-gradient(closest-side,rgba(95,184,63,.32),rgba(95,184,63,.2) 35%,rgba(95,184,63,.07) 70%,rgba(95,184,63,0));animation:moAura1 17s ease-in-out infinite alternate}
+.mo-aura i:nth-child(2){width:960px;height:800px;right:-320px;bottom:-300px;background:radial-gradient(closest-side,rgba(95,184,63,.32),rgba(110,205,80,.2) 35%,rgba(130,238,99,.07) 70%,rgba(130,238,99,0));animation:moAura2 21s ease-in-out infinite alternate}
+.mo-aura i:nth-child(3){width:700px;height:520px;left:38%;top:-280px;background:radial-gradient(closest-side,rgba(130,238,99,.3),rgba(130,238,99,.18) 35%,rgba(130,238,99,.06) 70%,rgba(130,238,99,0));animation:moAura3 14s ease-in-out infinite alternate}
+@keyframes moAura1{to{transform:translate3d(260px,190px,0) scale(1.15)}}
+@keyframes moAura2{to{transform:translate3d(-300px,-170px,0) scale(1.12)}}
+@keyframes moAura3{from{transform:translate3d(-220px,0,0)}to{transform:translate3d(260px,70px,0) scale(1.2)}}
+@media(max-width:767px){
+  .mo-aura i:nth-child(1){width:520px;height:560px;left:-260px;top:-60px}
+  .mo-aura i:nth-child(2){width:560px;height:560px;right:-280px;bottom:-160px}
+  .mo-aura i:nth-child(3){width:420px;height:360px;left:20%;top:-160px}
+  @keyframes moAura1{to{transform:translate3d(130px,150px,0) scale(1.15)}}
+  @keyframes moAura2{to{transform:translate3d(-140px,-150px,0) scale(1.12)}}
+  @keyframes moAura3{from{transform:translate3d(-90px,0,0)}to{transform:translate3d(110px,70px,0) scale(1.2)}}
+}
+@media(prefers-reduced-motion:reduce){.mo-aura i{animation:none!important}}
+.mo-svcs4 .mo-svc p{color:#55555b}
+
+/* dark homepage sections: faint isometric cube texture, calmer in the middle where the text sits */
+#clients,#who,#plan{background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(31,31,33,.75) 0%,rgba(31,31,33,.45) 55%,rgba(31,31,33,0) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 64.67L0 48.5V16.17L28 0l28 16.17V48.5L28 64.67V97M28 32.33v32.34M28 32.33L0 16.17M28 32.33l28-16.16M0 80.83V97M0 0v16.17M56 80.83V97M56 0v16.17M0 80.83l28-16.16M56 80.83L28 64.67' fill='none' stroke='%23fff' stroke-opacity='.075' stroke-width='1'/%3E%3C/svg%3E") center top/56px 97px,linear-gradient(180deg,#2c2c2e 0%,#161617 100%)!important}

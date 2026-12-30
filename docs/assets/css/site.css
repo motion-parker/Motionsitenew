@@ -745,3 +745,10 @@ section.mo-darkhero + .mo-sec > .mo-svd:first-child{padding-top:88px!important}
 /* story outcome pill on dark: solid soft green, same recipe as the team cards */
 .story:not(.mo-still) .cap .out{background:linear-gradient(145deg,rgba(130,238,99,.4) 0%,rgba(180,245,161,.18) 45%,rgba(255,255,255,.6) 100%),#f1f5e8!important;border:1px solid rgba(130,238,99,.6)!important;color:#1f3a0a!important;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 @media(min-width:768px){.story:not(.mo-still) .copy{height:400px!important}}
+/* Blueprint stats: same soft green gradient cards as the rest of the site */
+.mo-bstats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.mo-bstats div{background:linear-gradient(145deg,rgba(130,238,99,.4) 0%,rgba(180,245,161,.18) 45%,rgba(255,255,255,.6) 100%),#f1f5e8!important;box-shadow:none!important;border:1px solid rgba(130,238,99,.6)}
+.mo-bstats b{color:#161617!important}
+.mo-bstats span{color:#3a4a2f!important;font-weight:500}
+.mo-cal{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media(max-width:899px){.mo-bstats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}.mo-bstats div{padding:16px 8px}.mo-bstats span{font-size:12.5px}.mo-cal{grid-template-columns:repeat(4,minmax(0,1fr))!important}}

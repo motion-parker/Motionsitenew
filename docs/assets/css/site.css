@@ -477,3 +477,271 @@ html{scroll-snap-type:none!important}
   .story:not(.mo-still) .copy .cap{top:52px;bottom:0}
   .ap{top:6px;bottom:auto;max-width:360px;margin:0 auto}
 }
+
+/* ══ Sage + dark sections, no fades (Taylor's direction) ══ */
+.fadein,.fadeout{display:none!important}
+#hero,.mo-phero{background:#f1f5e8!important}
+.mo-white,.intro,.story:not(.mo-still),.mo-tickband{background:linear-gradient(180deg,#2c2c2e 0%,#161617 100%)!important;color:#fff}
+.intro{padding-top:96px!important}
+.mo-white h2.bg-clip-text,.intro h2,.mo-white .mo-grad{background-image:linear-gradient(135deg,#fff 0%,rgba(255,255,255,.62) 100%)!important}
+.mo-white .mo-lede,.mo-white .text-muted-foreground,.intro p{color:#a1a1a6!important}
+.mo-white .neon-pill-inner,.intro .neon-pill-inner{background:#202022!important;color:#c7c7cc!important}
+/* cards on dark */
+.mo-white .mo-prob,.mo-white .mo-svc,.mo-white .mo-tool,.mo-white .mo-facts div,.mo-white .mo-founder,.mo-white .mo-week,.mo-white .mo-cmp,.mo-white .mo-svd ul{background:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+.mo-white .mo-svc:hover{background:rgba(255,255,255,.1)!important}
+.mo-white .mo-ico{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.mo-white h3,.mo-white .mo-facts b,.mo-white .mo-short,.mo-white .mo-together,.mo-white .mo-week-h b{color:#fff}
+.mo-white p,.mo-white .mo-facts small,.mo-white .mo-svc small,.mo-white .mo-week-h span,.mo-white .mo-svd .mo-kick span{color:#a1a1a6}
+.mo-white .mo-svc .mo-arrow{background:rgba(255,255,255,.12);color:#fff}
+.mo-white .mo-svd{border-top-color:rgba(255,255,255,.1)}
+.mo-white .mo-svd li{color:#fff;border-top-color:rgba(255,255,255,.1)}
+.mo-white .mo-in a{background:#fff;color:#000}
+.mo-white .mo-founder small{color:#82ee63}
+.mo-white .mo-cfaq div{border-top-color:rgba(255,255,255,.1)}
+.mo-white .mo-cmp thead a,.mo-white .mo-cmp tbody th,.mo-white .mo-t{color:#fff}
+.mo-white .mo-cmp tbody th,.mo-white .mo-cmp td{border-top-color:rgba(255,255,255,.1)}
+.mo-white .mo-n{color:#48484a}
+/* blueprint sample plan */
+.mo-white .mo-day b{color:#000}.mo-white .mo-day p{color:#6e6e73}.mo-white .mo-day p em{color:#000}
+.mo-white .mo-plan aside{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+/* package cards on dark */
+.mo-white .mo-pkg.p1{background:#fff;box-shadow:none}
+.mo-white .mo-pkg.p1 h3,.mo-white .mo-pkg.p2 h3,.mo-white .mo-pkg.p1 .mo-go,.mo-white .mo-pkg.p2 .mo-go{color:#030213}
+.mo-white .mo-pkg.p1 p,.mo-white .mo-pkg.p2 p{color:#6e6e73}
+.mo-white .mo-pkg.p3{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.mo-white .mo-pkg.p3 h3{color:#fff}
+/* ticker */
+.mo-tickband .mo-track span{color:#fff}
+/* phone stories on dark */
+.story:not(.mo-still) .cap h3{background-image:linear-gradient(135deg,#fff 0%,rgba(255,255,255,.62) 100%)!important}
+.story:not(.mo-still) .cap p{color:#a1a1a6}
+.story:not(.mo-still) .rail li.on{color:#fff}
+.story:not(.mo-still) .rail li.done{color:#d1d1d6}
+.story:not(.mo-still) .phone{box-shadow:0 0 0 1.5px #48484a inset,0 40px 80px rgba(0,0,0,.55)}
+.story:not(.mo-still) .ap-seg button i{background:rgba(255,255,255,.16)}
+.story:not(.mo-still) .ap-btn{background:rgba(255,255,255,.12)}
+.mo-white .mo-still .phone{box-shadow:0 0 0 1.5px #48484a inset,0 30px 60px -20px rgba(0,0,0,.6)}
+
+/* ══ Dark sections as rounded panels on sage (between a sharp edge and a fade) ══ */
+body{background:#f1f5e8!important}
+.mo-white,.intro,.story:not(.mo-still),.mo-tickband{margin-left:10px;margin-right:10px;border-radius:34px;overflow:hidden}
+@media(min-width:768px){.mo-white,.intro,.story:not(.mo-still),.mo-tickband{margin-left:20px;margin-right:20px;border-radius:48px}}
+/* neighbouring dark sections join into one panel */
+:is(.mo-white,.intro,.story:not(.mo-still),.mo-tickband):has(+ :is(.mo-white,.intro,.story:not(.mo-still),.mo-tickband)){border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;background:linear-gradient(180deg,#2c2c2e 0%,#1f1f21 100%)!important}
+:is(.mo-white,.intro,.story:not(.mo-still),.mo-tickband) + :is(.mo-white,.intro,.story:not(.mo-still),.mo-tickband){border-top-left-radius:0!important;border-top-right-radius:0!important;background:linear-gradient(180deg,#1f1f21 0%,#161617 100%)!important}
+/* a little breathing room above and below each panel */
+:is(.mo-white,.intro,.mo-tickband):not(:is(.mo-white,.intro,.story,.mo-tickband) + *){margin-top:12px}
+:is(.mo-white,.story:not(.mo-still)):not(:has(+ :is(.mo-white,.intro,.story,.mo-tickband))){margin-bottom:12px}
+
+/* homepage swap: team and steps are the dark panels, the rest is sage */
+.mo-sage .neon-pill-inner{background:#f1f5e8!important}
+.mo-sage .mo-prob,.mo-sage .mo-svc{background:#fff}
+.mo-sage .mo-svc .mo-arrow{background:#f1f5e8}
+.mo-sage .mo-pkg.p2{background:#fff}
+#who.mo-white .team-card .font-semibold{color:#fff}
+#who.mo-white .team-card .role-cycle{color:#a1a1a6}
+#who.mo-white .team-photo{border-color:rgba(255,255,255,.12)!important}
+#who.mo-white .btn-primary{background:#fff!important;color:#030213!important}
+#who.mo-white .mo-logos p{color:#a1a1a6}
+#who.mo-white .mo-ltrack img{filter:grayscale(1) invert(1) contrast(.9)!important;mix-blend-mode:screen!important;opacity:.7}
+#who.mo-white .mo-ltrack img:hover{opacity:1}
+#plan.mo-white .neon-pill-inner{background:#202022!important}
+#plan.mo-white .mo-step b{background:#1d1d1f;color:#fff;box-shadow:0 0 0 8px #252527}
+
+/* full-width dark sections (no rounded panels) */
+.mo-white,.intro,.story:not(.mo-still),.mo-tickband{margin:0!important;border-radius:0!important}
+#plan + .mo-tickband{background:#1f1f21!important}
+
+/* ══ Sage to dark fades, real spacing, ticker back on sage ══ */
+/* ticker is sage again */
+.mo-tickband,#plan + .mo-tickband{background:#f1f5e8!important}
+.mo-tickband .mo-track span{color:#030213!important}
+/* normal breathing room (undo the tight spacing that was paired with the old fades) */
+section.mo-sec{padding-top:112px!important;padding-bottom:112px!important}
+@media(max-width:767px){section.mo-sec{padding-top:80px!important;padding-bottom:80px!important}}
+section.mo-phero:has(+ .mo-sec){padding-bottom:72px!important}
+section.mo-phero:has(+ .mo-sec .mo-svd),section.mo-phero:has(+ .mo-shortsec){padding-bottom:16px!important}
+.mo-sec:has(> .mo-svd){padding-top:0!important}
+section.mo-shortsec{padding-top:8px!important}
+#packages{padding-top:56px!important}
+.mo-tickband{padding:0!important}
+/* dark sections fade in from sage and back out to sage */
+:is(.mo-white,.intro,.story:not(.mo-still)){position:relative}
+:is(.mo-white,.intro,.story:not(.mo-still)):not(:is(.mo-white,.intro,.story) + *){padding-top:200px!important;background:linear-gradient(180deg,#f1f5e8 0,#2c2c2e 160px,#161617 100%)!important}
+:is(.mo-white,.intro,.story:not(.mo-still)):not(:has(+ :is(.mo-white,.intro,.story:not(.mo-still)))){padding-bottom:200px!important}
+:is(.mo-white,.intro,.story:not(.mo-still)):not(:has(+ :is(.mo-white,.intro,.story:not(.mo-still))))::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(180deg,rgba(241,245,232,0),#f1f5e8);pointer-events:none}
+/* joined dark sections stay one continuous dark band */
+:is(.mo-white,.intro,.story:not(.mo-still)) + :is(.mo-white,.intro,.story:not(.mo-still)){background:#161617!important}
+:is(.mo-white,.intro,.story:not(.mo-still)):has(+ :is(.mo-white,.intro,.story:not(.mo-still))):not(:is(.mo-white,.intro,.story) + *){background:linear-gradient(180deg,#f1f5e8 0,#2c2c2e 160px,#161617 100%)!important}
+@media(max-width:767px){
+  :is(.mo-white,.intro,.story:not(.mo-still)):not(:is(.mo-white,.intro,.story) + *){padding-top:150px!important;background:linear-gradient(180deg,#f1f5e8 0,#2c2c2e 110px,#161617 100%)!important}
+  :is(.mo-white,.intro,.story:not(.mo-still)):not(:has(+ :is(.mo-white,.intro,.story:not(.mo-still)))){padding-bottom:150px!important}
+  :is(.mo-white,.intro,.story:not(.mo-still)):not(:has(+ :is(.mo-white,.intro,.story:not(.mo-still))))::after{height:110px}
+}
+/* the story section keeps its own compact padding inside */
+.story:not(.mo-still){padding-top:0!important}
+.intro + .story:not(.mo-still){padding-top:0!important}
+
+/* fades removed: clean edges between sage and dark */
+:is(.mo-white,.intro,.story:not(.mo-still))::after{display:none!important}
+:is(.mo-white,.intro,.story:not(.mo-still)):not(:is(.mo-white,.intro,.story) + *){background:linear-gradient(180deg,#2c2c2e 0%,#161617 100%)!important;padding-top:112px!important}
+:is(.mo-white,.intro,.story:not(.mo-still)):has(+ :is(.mo-white,.intro,.story:not(.mo-still))):not(:is(.mo-white,.intro,.story) + *){background:linear-gradient(180deg,#2c2c2e 0%,#1c1c1e 100%)!important}
+:is(.mo-white,.intro,.story:not(.mo-still)) + :is(.mo-white,.intro,.story:not(.mo-still)){background:linear-gradient(180deg,#1c1c1e 0%,#161617 100%)!important}
+:is(.mo-white,.intro,.story:not(.mo-still)):not(:has(+ :is(.mo-white,.intro,.story:not(.mo-still)))){padding-bottom:112px!important}
+@media(max-width:767px){
+  :is(.mo-white,.intro,.story:not(.mo-still)):not(:is(.mo-white,.intro,.story) + *){padding-top:80px!important}
+  :is(.mo-white,.intro,.story:not(.mo-still)):not(:has(+ :is(.mo-white,.intro,.story:not(.mo-still)))){padding-bottom:80px!important}
+}
+.story:not(.mo-still){padding-top:0!important}
+.mo-tickband{padding:40px 0 0!important}@media(max-width:767px){.mo-tickband{padding:28px 0 0!important}}
+
+/* headings on dark sections: solid white for best contrast */
+.mo-white h2.bg-clip-text,.intro h2,.mo-white .mo-grad,.story:not(.mo-still) .cap h3{background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.mo-white h2 em,.intro h2 em{color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* services page on sage: white cards */
+.mo-sage .mo-svd ul,.mo-sage .mo-cmp{background:#fff}
+/* dark-section eyebrow: outline ring only */
+.mo-pwrap{display:flex;justify-content:center}
+.mo-pring{display:inline-flex}
+.mo-ptext{position:relative;padding:8px 20px;font-size:14px;line-height:20px;font-weight:500;color:#d1d1d6;white-space:nowrap}
+/* About: first section is dark, pill only */
+section.mo-phero.mo-abouthero.mo-white{background:linear-gradient(180deg,#2c2c2e 0%,#232325 100%)!important;padding-top:calc(var(--mo-hh) + 72px)!important;padding-bottom:28px!important}
+section.mo-phero.mo-abouthero + .mo-shortsec{background:linear-gradient(180deg,#232325 0%,#161617 100%)!important;padding-top:8px!important}
+@media(max-width:767px){section.mo-phero.mo-abouthero.mo-white{padding-top:calc(var(--mo-hh) + 48px)!important}}
+/* About: paragraph lights up word by word */
+.mo-short .mo-w{color:rgba(255,255,255,.22);transition:color .35s ease}
+.mo-short .mo-w.on{color:#fff}
+/* About: more room above the pill; What we build on sage */
+section.mo-phero.mo-abouthero.mo-white{padding-top:calc(var(--mo-hh) + 113px)!important}
+@media(max-width:767px){section.mo-phero.mo-abouthero.mo-white{padding-top:calc(var(--mo-hh) + 72px)!important}}
+.mo-sage .mo-tool{background:#fff}
+/* About: How we work on dark */
+.mo-white .mo-how div{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.mo-white .mo-how b{color:#fff}
+.mo-short .mo-w{transition:color .6s ease}
+/* About: the reveal paragraph is a big statement, starting lower on the screen */
+.mo-short{font-size:clamp(30px,4vw,52px)!important;line-height:1.18!important;letter-spacing:-.03em!important;font-weight:600!important;max-width:980px!important}
+section.mo-phero.mo-abouthero.mo-white{padding-bottom:22vh!important}
+section.mo-phero.mo-abouthero + .mo-shortsec{padding-bottom:96px!important}
+.mo-shortsec .mo-facts{margin-top:72px}
+
+/* About: tighter gap between the pill and the statement */
+section.mo-phero.mo-abouthero.mo-white{padding-bottom:40px!important}
+@media(max-width:767px){section.mo-phero.mo-abouthero.mo-white{padding-bottom:28px!important}}
+
+/* homepage team: green glass cards (from the original site's step boxes) */
+#who .team-card{padding:16px 16px 22px;border-radius:32px;background:linear-gradient(145deg,rgba(130,238,99,.55) 0%,rgba(180,245,161,.25) 40%,rgba(255,255,255,.45) 100%);border:1px solid rgba(130,238,99,.6);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 4px 20px rgba(130,238,99,.2),0 1px 0 rgba(255,255,255,.8) inset,0 -1px 0 rgba(130,238,99,.15) inset}
+#who .team-card .team-photo{border-color:rgba(255,255,255,.6)!important;margin-bottom:18px!important}
+#who.mo-white .team-card .font-semibold{color:#0b1a03!important}
+#who.mo-white .team-card .role-cycle{color:#1f3a12!important}
+#who .team-card .role-accent{background:#0b1a03;box-shadow:none}
+@media(max-width:767px){#who .team-card{padding:10px 10px 16px;border-radius:24px}}
+/* team glass cards tuned for the dark section */
+#who .team-card{background:linear-gradient(145deg,rgba(130,238,99,.42) 0%,rgba(130,238,99,.12) 45%,rgba(180,245,161,.06) 100%)!important;border:1px solid rgba(130,238,99,.55)!important;box-shadow:0 10px 40px rgba(130,238,99,.18),0 1px 0 rgba(255,255,255,.25) inset!important}
+#who .team-card .team-photo{border-color:rgba(130,238,99,.35)!important}
+#who.mo-white .team-card .font-semibold{color:#fff!important}
+#who.mo-white .team-card .role-cycle{color:#c7e8b8!important}
+#who .team-card .role-accent{background:#82ee63;box-shadow:0 0 8px rgba(130,238,99,.6)}
+/* undo the green glass team cards (not what was meant) */
+#who .team-card{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
+#who .team-card .team-photo{border-color:rgba(255,255,255,.12)!important;margin-bottom:24px!important}
+#who.mo-white .team-card .role-cycle{color:#a1a1a6!important}
+/* homepage team: soft green gradient cards, same as the calculator result box */
+#who .team-card{padding:16px 16px 24px!important;border-radius:32px!important;background:linear-gradient(145deg,rgba(130,238,99,.4) 0%,rgba(180,245,161,.18) 45%,rgba(255,255,255,.6) 100%),#f1f5e8!important;border:1px solid rgba(130,238,99,.6)!important;box-shadow:0 20px 60px rgba(0,0,0,.25)!important}
+#who .team-card .team-photo{border-color:rgba(130,238,99,.5)!important;margin-bottom:18px!important}
+#who.mo-white .team-card .font-semibold{color:#161617!important}
+#who.mo-white .team-card .role-cycle{color:#4a4a55!important}
+#who .team-card .role-accent{background:#82ee63;box-shadow:0 0 8px rgba(130,238,99,.6)}
+@media(max-width:767px){#who .team-card{padding:10px 10px 16px!important;border-radius:24px!important}}
+/* signatures in place of the typed names; the files are white ink, shown dark on the light cards */
+.mo-sig{display:block;height:58px;width:auto;max-width:100%;margin:0 auto 4px;filter:brightness(0);opacity:.88}
+@media(max-width:767px){.mo-sig{height:40px}}
+/* About founders: same soft green gradient cards as the homepage team */
+.mo-founder,.mo-white .mo-founder{background:linear-gradient(145deg,rgba(130,238,99,.4) 0%,rgba(180,245,161,.18) 45%,rgba(255,255,255,.6) 100%),#f1f5e8!important;border:1px solid rgba(130,238,99,.6);box-shadow:0 20px 60px rgba(0,0,0,.25)!important}
+.mo-founder .mo-fphoto{box-shadow:0 0 0 1px rgba(130,238,99,.5)}
+.mo-white .mo-founder small{color:#3a6600!important}
+.mo-white .mo-founder h3{color:#161617!important}
+.mo-white .mo-founder p{color:#4a4a55!important}
+.mo-sig.mo-sigl{margin:2px 0 8px;height:56px}@media(max-width:767px){.mo-sig.mo-sigl{height:44px}}
+/* Blueprint: success before/after sits wider than the calculator version */
+.mo-ba-bp{max-width:860px;margin:48px auto 0}
+#bp-steps .neon-pill-inner{background:#202022!important}
+#bp-steps .mo-step b{background:#1d1d1f;color:#fff;box-shadow:0 0 0 8px #252527}
+#bp-success{padding-top:16px!important}#bp-problem{padding-top:24px!important}
+/* Blueprint: included on dark, sample month on sage */
+.mo-white .mo-incc{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.mo-white .mo-incc li{color:#fff;border-top-color:rgba(255,255,255,.1)}
+.mo-white .mo-fine{color:#a1a1a6}
+.mo-sage .mo-week{background:#fff}
+.mo-sage .mo-day{background:#f5f5f7}
+#plan-view{padding-top:112px}
+/* Blueprint sample month: a bento that maps to "What's included" */
+.mo-bento{max-width:1080px;margin:48px auto 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;text-align:left}
+.mo-bt{border-radius:24px;padding:24px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);color:#fff;display:flex;flex-direction:column;gap:10px}
+.mo-bt.lt{background:#fff;box-shadow:none;color:#030213}
+.mo-btag{align-self:flex-start;font-size:12px;font-weight:600;color:#82ee63;background:rgba(130,238,99,.12);padding:5px 11px;border-radius:99px}
+.mo-bt.lt .mo-btag{color:#2d5a12;background:rgba(130,238,99,.25)}
+.mo-bt b{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.mo-bt b.big{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;line-height:1.15}
+.mo-bt p{margin:0;font-size:15px;line-height:1.5;color:#a1a1a6}
+.mo-bt.lt p{color:#6e6e73}
+.mo-white .mo-bt b,.mo-white .mo-bt li{color:inherit}
+.mo-bt ul,.mo-bt ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.mo-bt.t-fw li{font-size:15.5px;line-height:1.4;color:#fff}
+.mo-bt.t-fw li i{display:block;font-style:normal;font-size:12px;font-weight:600;color:#8e8e93;margin-bottom:2px}
+.mo-bt ol{counter-reset:n}
+.mo-bt ol li{counter-increment:n;display:flex;gap:12px;align-items:center;font-size:16px;font-weight:500;color:#fff}
+.mo-bt ol li::before{content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:#82ee63;color:#0b1a03;font-size:13px;font-weight:700;display:grid;place-items:center}
+.mo-wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mo-wk div{background:#f5f5f7;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.mo-wk small{font-size:12px;font-weight:600;color:#6e6e73}
+.mo-wk span{align-self:flex-start;font-size:11.5px;font-weight:600;color:#82ee63;background:#1d1d1f;padding:3px 9px;border-radius:99px}
+.mo-wk b{font-size:14.5px;line-height:1.3;font-weight:600;color:#030213}
+.t-icp{grid-column:span 3}.t-msg{grid-column:span 3}
+.t-fw{grid-column:span 2}.t-plan{grid-column:span 4}
+.t-pri{grid-column:span 2}.t-pub{grid-column:span 2}.t-rev{grid-column:span 2}
+@media(max-width:899px){.mo-bento{grid-template-columns:1fr;gap:10px;margin-top:36px}.mo-bt{grid-column:auto!important;padding:20px}.mo-wk{grid-template-columns:1fr}}
+/* Picture this needs normal room below the dark sample month */
+#bp-success{padding-top:112px!important}@media(max-width:767px){#bp-success{padding-top:80px!important}}
+/* sample month v2: depth that shows the value */
+.mo-bstats{max-width:1080px;margin:48px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mo-bstats div{border-radius:22px;padding:20px 18px;background:rgba(130,238,99,.1);box-shadow:inset 0 0 0 1px rgba(130,238,99,.25);text-align:center}
+.mo-bstats b{display:block;font-size:clamp(34px,4vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1;color:#82ee63}
+.mo-bstats span{display:block;margin-top:6px;font-size:14px;color:#d1d1d6}
+.mo-bstats + .mo-bento{margin-top:14px}
+.mo-dl{margin:4px 0 0;display:grid;gap:4px}
+.mo-dl dt{font-size:12px;font-weight:600;color:#8e8e93;margin-top:8px}
+.mo-dl dd{margin:0;font-size:15.5px;line-height:1.4;color:#fff}
+.mo-say{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mo-say div{border-radius:16px;padding:14px}
+.mo-say .yes{background:rgba(130,238,99,.22)}
+.mo-say .no{background:#f5f5f7}
+.mo-say small{display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:#2d5a12}
+.mo-say .no small{color:#8e8e93}
+.mo-say b{font-size:17px!important;line-height:1.25}
+.mo-say .no b{color:#8e8e93;text-decoration:line-through;text-decoration-color:rgba(142,142,147,.6)}
+.mo-cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.mo-cal i{font-style:normal;font-size:11px;font-weight:600;text-align:center;padding:10px 2px;border-radius:10px;background:#f5f5f7;color:#3c3c43}
+.mo-cal i.r{background:#1d1d1f;color:#82ee63}
+.mo-cal i.c{background:rgba(130,238,99,.25);color:#2d5a12}
+.t-icp{grid-column:span 3}.t-msg{grid-column:span 3}.t-plan{grid-column:span 4}.t-fw{grid-column:span 2}.t-pri{grid-column:span 2}.t-pub{grid-column:span 2}.t-rev{grid-column:span 2}
+.mo-bt.t-fw li{font-size:15.5px;line-height:1.35;color:#fff;padding-left:14px;border-left:2px solid #82ee63}
+@media(max-width:899px){.mo-bstats{grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}.mo-cal{grid-template-columns:repeat(4,minmax(0,1fr))}.mo-say{grid-template-columns:1fr}}
+
+/* header: lighter, glassier so content shows through */
+.mo-head{background:rgba(255,255,255,.38)!important;-webkit-backdrop-filter:saturate(180%) blur(14px)!important;backdrop-filter:saturate(180%) blur(14px)!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+.mo-head.scrolled{border-bottom-color:rgba(3,2,19,.06)!important}
+.mo-open .mo-head{background:#fff!important}
+/* Services: dark header section */
+section.mo-phero.mo-darkhero.mo-white{background:linear-gradient(180deg,#2c2c2e 0%,#161617 100%)!important;padding-top:calc(var(--mo-hh) + 113px)!important;padding-bottom:112px!important}
+@media(max-width:767px){section.mo-phero.mo-darkhero.mo-white{padding-top:calc(var(--mo-hh) + 72px)!important;padding-bottom:80px!important}}
+.mo-darkhero h1 span{background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.mo-darkhero .mo-lede{color:#a1a1a6!important;margin-bottom:0!important}
+section.mo-darkhero + .mo-sec{padding-top:24px!important}
+section.mo-darkhero + .mo-sec > .mo-svd:first-child{padding-top:88px!important}
+/* mobile menu on sage */
+.mo-menu{background:#f1f5e8!important}
+.mo-open .mo-head{background:#f1f5e8!important;box-shadow:none}
+/* story outcome pill on dark: solid soft green, same recipe as the team cards */
+.story:not(.mo-still) .cap .out{background:linear-gradient(145deg,rgba(130,238,99,.4) 0%,rgba(180,245,161,.18) 45%,rgba(255,255,255,.6) 100%),#f1f5e8!important;border:1px solid rgba(130,238,99,.6)!important;color:#1f3a0a!important;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media(min-width:768px){.story:not(.mo-still) .copy{height:400px!important}}

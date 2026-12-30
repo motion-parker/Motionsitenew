@@ -754,3 +754,20 @@ section.mo-darkhero + .mo-sec > .mo-svd:first-child{padding-top:88px!important}
 @media(max-width:899px){.mo-bstats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}.mo-bstats div{padding:16px 8px}.mo-bstats span{font-size:12.5px}.mo-cal{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 .mo-bstats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media(max-width:899px){.mo-bstats{grid-template-columns:1fr 1fr!important}}
+/* Blueprint: real month calendar */
+.mo-mcal-h{display:flex;justify-content:space-between;align-items:baseline}
+.mo-mcal-h b{font-size:20px!important;font-weight:700;letter-spacing:-.02em;color:#030213}
+.mo-mcal-h span{font-size:13px;font-weight:600;color:#3a6600}
+.mo-mcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.mo-mcal .h{font-size:11px;font-weight:600;color:#8e8e93;text-align:center;padding-bottom:2px}
+.mo-mcal .d{position:relative;min-height:58px;border-radius:12px;background:#f5f5f7;padding:6px;display:flex;flex-direction:column;justify-content:space-between}
+.mo-mcal .d em{font-style:normal;font-size:11px;font-weight:600;color:#8e8e93}
+.mo-mcal .d i{font-style:normal;font-size:10px;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo-mcal .d.r{background:#1d1d1f}.mo-mcal .d.r em{color:#8e8e93}.mo-mcal .d.r i{color:#82ee63}
+.mo-mcal .d.c{background:rgba(130,238,99,.28)}.mo-mcal .d.c em{color:#3a6600}.mo-mcal .d.c i{color:#1f3a0a}
+.mo-mcal .d.s{background:#e8e8ed}.mo-mcal .d.s i{color:#3c3c43}
+.mo-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:#3c3c43}
+.mo-legend span{display:inline-flex;align-items:center;gap:6px}
+.mo-legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.mo-legend i.r{background:#1d1d1f}.mo-legend i.c{background:rgba(130,238,99,.5)}.mo-legend i.s{background:#d1d1d6}
+@media(max-width:899px){.mo-mcal{gap:4px}.mo-mcal .d{min-height:46px;padding:5px;border-radius:9px}.mo-mcal .d i{font-size:0}.mo-mcal .d.on::after{content:"";position:absolute;left:6px;bottom:7px;width:8px;height:8px;border-radius:50%;background:currentColor}.mo-mcal .d.r::after{color:#82ee63}.mo-mcal .d.c::after{color:#3a6600}.mo-mcal .d.s::after{color:#8e8e93}}

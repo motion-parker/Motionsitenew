@@ -546,6 +546,7 @@ html{scroll-snap-type:y proximity}
 </style>
   <link rel="stylesheet" href="/assets/css/site.css">
 
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Growth: Meta ads and lead follow-up", "serviceType": "Meta ads and lead follow-up", "description": "Turn every ad into a booked job. Meta ads, landing pages, instant text follow-up and an AI assistant for Northwest Arkansas businesses.", "url": "https://www.motionmarketing.agency/growth/", "provider": {"@type": "LocalBusiness", "name": "Motion Marketing", "url": "https://www.motionmarketing.agency/"}, "areaServed": {"@type": "AdministrativeArea", "name": "Northwest Arkansas"}}</script>
 </head>
 <body class="min-h-screen bg-background">
 <header class="mo-head" id="moHead">
@@ -663,6 +664,7 @@ html{scroll-snap-type:y proximity}
     <div class="copy" id="copy" aria-live="polite"></div>
   </div>
 </section>
+<section id="calculator" class="mo-sec mo-sage mo-tool-sec"><div class="lv-wrap"><div class="neon-pill-wrap mb-8"><div class="neon-pill-inner text-sm text-muted-foreground">Plan your pipeline</div></div><h2 class="text-3xl md:text-6xl font-semibold pb-2 bg-gradient-to-br from-foreground to-foreground/60 bg-clip-text text-transparent" style="margin:0;line-height:1.08">What could a steady stream <span class="mobile-br"></span><em>of leads bring in?</em></h2><p class="text-lg md:text-xl text-muted-foreground" style="margin:0;max-width:620px">Pick an ad budget and see how leads turn into booked jobs, month after month.</p><div class="lv-card"><div class="lv-row"><div class="lv-top"><label for="ge-budget">Monthly ad budget</label><span class="lv-val" id="ge-budget-out">$2,000</span></div><input type="range" id="ge-budget" min="1000" max="10000" step="250" value="2000"></div><div class="lv-row"><div class="lv-top"><label for="ge-cpl">Cost per lead</label><span class="lv-val" id="ge-cpl-out">$80</span></div><input type="range" id="ge-cpl" min="30" max="150" step="5" value="80"></div><div class="lv-row"><div class="lv-top"><label>How fast leads hear back</label></div><div class="mo-seg2" id="ge-speed" role="group" aria-label="How fast leads hear back"><button type="button" data-v="0.10">Next day</button><button type="button" data-v="0.25">Within an hour</button><button type="button" data-v="0.40" class=on>2 minutes</button></div></div><div class="lv-row"><div class="lv-top"><label for="ge-close">How many consults you close</label><span class="lv-val" id="ge-close-out">25%</span></div><input type="range" id="ge-close" min="10" max="60" step="5" value="25"></div><div class="lv-row"><div class="lv-top"><label for="ge-job">Average job value</label><span class="lv-val" id="ge-job-out">$8,000</span></div><input type="range" id="ge-job" min="1000" max="50000" step="500" value="8000"></div><div class="bp-flow" aria-live="polite"><div><b id="ge-f-leads">25</b><span>leads a month</span></div><i aria-hidden="true">→</i><div><b id="ge-f-real">15</b><span>real prospects</span></div><i aria-hidden="true">→</i><div><b id="ge-f-book">6</b><span>booked consults</span></div><i aria-hidden="true">→</i><div><b id="ge-f-jobs">1.5</b><span>new jobs</span></div></div><details class="ge-why"><summary><span>Why only 15 real prospects?</span></summary><p>Not every lead is ready to buy. Some are just browsing prices, some leave a wrong number, and some live outside your service area. So we only count about 6 in 10 leads as real prospects. Our job is to make that share as high as possible with targeting and qualifying questions.</p></details><div class="lv-result" aria-live="polite"><span class="lv-big" id="ge-year">$240,000</span><span class="lv-sub" id="ge-sub">a year in new jobs</span><span class="lv-life" id="ge-speedline"></span></div></div></div></section>
 
 <section id="included" class="mo-sec mo-sage">
   <div class="mo-wrap mo-center scroll-reveal">
@@ -756,7 +758,30 @@ html{scroll-snap-type:y proximity}
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
 }
 </script>
-<script>{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;requestAnimationFrame(()=>{const ph=document.querySelector(".story .phone");if(ph&&innerWidth<=960)r.style.setProperty("--pz",Math.min(.95,Math.max(.7,.78*ph.offsetWidth/233)).toFixed(3))})};set();addEventListener("resize",set);addEventListener("load",()=>{w=0;set()});}</script><script>
+<script>
+{
+  const $ = id => document.getElementById(id), money = n => '$' + Math.round(n).toLocaleString('en-US');
+  const ids = ['ge-budget','ge-cpl','ge-close','ge-job'];
+  const fill = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
+  const seg = $('ge-speed'); let speed = 0.40;
+  seg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); speed = +b.dataset.v; update(); }));
+  function calc(sp){ const budget = +$('ge-budget').value, cpl = +$('ge-cpl').value, close = +$('ge-close').value / 100, job = +$('ge-job').value;
+    const leads = budget / cpl, real = leads * 0.6, booked = real * sp, jobs = booked * close; return { budget, leads, real, booked, jobs, month: jobs * job }; }
+  function update(){
+    const r = calc(speed), slow = calc(0.10);
+    $('ge-budget-out').textContent = money(r.budget); $('ge-cpl-out').textContent = money(+$('ge-cpl').value);
+    $('ge-close-out').textContent = $('ge-close').value + '%'; $('ge-job-out').textContent = money(+$('ge-job').value);
+    $('ge-f-leads').textContent = Math.round(r.leads); $('ge-f-real').textContent = Math.round(r.real); document.querySelector('.ge-why summary span').textContent = 'Why only ' + Math.round(r.real) + ' real prospects?'; $('ge-f-book').textContent = Math.round(r.booked);
+    $('ge-f-jobs').textContent = (Math.round(r.jobs * 10) / 10).toLocaleString('en-US');
+    $('ge-sub').textContent = 'a year in new jobs, about ' + (Math.round(r.month / r.budget * 10) / 10) + 'x your ad spend';
+    $('ge-year').textContent = money(r.month * 12);
+    const gain = (r.month - slow.month) * 12;
+    $('ge-speedline').textContent = speed > 0.10 ? 'Replying fast instead of next day is worth ' + money(gain) + ' a year.' : 'Reply in minutes instead and this grows ' + (0.40 / 0.10) + 'x.';
+    ids.forEach(i => fill($(i)));
+  }
+  ids.forEach(i => $(i).addEventListener('input', update)); update();
+}
+</script><script>{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;requestAnimationFrame(()=>{const ph=document.querySelector(".story .phone");if(ph&&innerWidth<=960)r.style.setProperty("--pz",Math.min(.95,Math.max(.7,.78*ph.offsetWidth/233)).toFixed(3))})};set();addEventListener("resize",set);addEventListener("load",()=>{w=0;set()});}</script><script>
 {
 const S = [
   ['Meta Ads','Motion','7:58','She stops scrolling.',"Sarah's scrolling at 7:58 PM. Your ad shows her a kitchen like the one she wants, built right here in Bentonville.",'Qualified leads every week'],

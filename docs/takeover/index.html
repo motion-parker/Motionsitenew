@@ -546,6 +546,7 @@ html{scroll-snap-type:y proximity}
 </style>
   <link rel="stylesheet" href="/assets/css/site.css">
 
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Takeover: Websites, SEO, AEO and ads", "serviceType": "Websites, SEO, AEO and ads", "description": "Win Google, AI and social all at once. Everything in Growth, plus a custom website, SEO and AEO, Google Business Profile management and Motion AI.", "url": "https://www.motionmarketing.agency/takeover/", "provider": {"@type": "LocalBusiness", "name": "Motion Marketing", "url": "https://www.motionmarketing.agency/"}, "areaServed": {"@type": "AdministrativeArea", "name": "Northwest Arkansas"}}</script>
 </head>
 <body class="min-h-screen bg-background">
 <header class="mo-head" id="moHead">
@@ -677,6 +678,8 @@ html{scroll-snap-type:y proximity}
         <div class="copy" aria-live="polite"></div>
       </div>
     </section>
+<section id="calculator" class="mo-sec mo-sage mo-tool-sec"><div class="lv-wrap"><div class="neon-pill-wrap mb-8"><div class="neon-pill-inner text-sm text-muted-foreground">Your share of search</div></div><h2 class="text-3xl md:text-6xl font-semibold pb-2 bg-gradient-to-br from-foreground to-foreground/60 bg-clip-text text-transparent" style="margin:0;line-height:1.08">How many searchers <span class="mobile-br"></span><em>are you missing?</em></h2><p class="text-lg md:text-xl text-muted-foreground" style="margin:0;max-width:620px">People in your area are already searching for what you do. Here is how many of them actually find you.</p><div class="lv-card"><div class="lv-row"><div class="lv-top"><label for="ts-search">Monthly searches for your service nearby</label><span class="lv-val" id="ts-search-out">400</span></div><input type="range" id="ts-search" min="100" max="3000" step="50" value="400"></div><div class="lv-row"><div class="lv-top"><label>Where you show up today</label></div><div class="mo-seg2" id="ts-pos" role="group" aria-label="Where you show up today"><button type="button" data-v="0.40">Top 3 on the map</button><button type="button" data-v="0.10" class=on>Page 1</button><button type="button" data-v="0.01">Page 2 or lower</button><button type="button" data-v="0">Not at all</button></div></div><div class="lv-row"><div class="lv-top"><label for="ts-job">Average job value</label><span class="lv-val" id="ts-job-out">$8,000</span></div><input type="range" id="ts-job" min="1000" max="50000" step="500" value="8000"></div><div class="ts-bars" aria-live="polite"><div class="row"><span>Today</span><div class="bar"><i id="ts-now-bar"></i></div><b id="ts-now">40</b></div><div class="row win"><span>In the top 3</span><div class="bar"><i id="ts-top-bar"></i></div><b id="ts-top">160</b></div><p>people a month who find you</p></div><div class="lv-result" aria-live="polite"><span class="lv-big" id="ts-year">$144,000</span><span class="lv-sub">a year you could be missing</span><span class="lv-life" id="ts-line"></span></div></div><p class="mo-fine" style="margin-top:4px">Rough click shares: about 40% for the top 3 on the map, 10% on page 1, 1% past it. Assumes 5% of visitors call and 1 in 4 calls becomes a job.</p></div></section>
+<section id="ai-check" class="mo-sec mo-white mo-tool-sec"><div class="mo-wrap mo-center scroll-reveal"><div class="mo-pwrap mb-8"><span class="cta-ring mo-pring"><span class="ring" aria-hidden="true"><i></i></span><span class="mo-ptext">AI readiness score</span></span></div><h2 class="text-3xl md:text-6xl font-semibold mb-6 pb-2 bg-gradient-to-br from-foreground to-foreground/60 bg-clip-text text-transparent">Would AI <span class="mobile-br"></span><em>recommend you?</em></h2><p class="mo-lede">AI is already deciding who gets the call. Seven questions show whether it&#39;s picking you. Not sure on one? Pick it. We&#39;ll check it for you.</p><div class="ai-card"><ol class="ai-list" id="ai-list"></ol><p class="ai-wait" id="ai-wait">Answer all 7 to see your score.</p><div class="ai-result" id="ai-result" aria-live="polite"><div class="ai-score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="tr"/><circle cx="60" cy="60" r="52" class="fl" id="ai-ring"/></svg><div class="n"><b id="ai-num">0</b><span>of 7</span></div></div><p class="ai-verdict" id="ai-verdict" aria-live="polite"></p></div></div></div></section>
 
 <section id="included" class="mo-sec mo-sage">
   <div class="mo-wrap mo-center scroll-reveal">
@@ -770,7 +773,61 @@ html{scroll-snap-type:y proximity}
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
 }
 </script>
-<script>{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;requestAnimationFrame(()=>{const ph=document.querySelector(".story .phone");if(ph&&innerWidth<=960)r.style.setProperty("--pz",Math.min(.95,Math.max(.7,.78*ph.offsetWidth/233)).toFixed(3))})};set();addEventListener("resize",set);addEventListener("load",()=>{w=0;set()});}</script><script>
+<script>
+{
+  const Q = [
+    { q: 'Do your Google reviews mention the job and your town?', h: '“Kitchen remodel in Bentonville” beats “Great service!” AI reads review text to decide what you’re known for, and where.', fix: 'We build the ask into your follow-up, so every review says exactly what AI needs to hear.' },
+    { q: 'Does your website answer the questions customers ask you on the phone?', h: 'Cost, timeline, process, service area, answered first and in plain words. AI quotes the business with the clearest answer.', fix: 'We write answer-first pages built to be quoted, word for word.' },
+    { q: 'Does your website show rough prices?', h: 'AI answers pull pricing hard, and almost no local business shares it. The one that does gets named.', fix: 'We help you show ranges that win the click without boxing you in.' },
+    { q: 'Do other websites mention your business?', h: 'Local news, Reddit, directories, partners. AI trusts what others say about you more than what you say about yourself.', fix: 'We get you mentioned in the places AI checks before it answers.' },
+    { q: 'Is your business info exactly the same everywhere online?', h: 'Google, Bing, Apple Maps, Yelp, Facebook. AI cross-checks every listing, and one mismatch makes it doubt you.', fix: 'We claim and match every listing AI reads, down to the comma.' },
+    { q: 'Have you posted on your Google Business Profile this month?', h: 'Fresh photos, posts and services. Google’s AI answers and the map pull straight from it.', fix: 'We keep it fresh every single month. You never touch it.' },
+    { q: 'Can ChatGPT actually read your website?', h: 'Plenty of sites block ChatGPT and Perplexity without the owner ever knowing. If it can’t read you, it can’t recommend you.', fix: 'We open the doors and hand AI a summary of your business, built just for it.' }
+  ];
+  const ans = Q.map(() => null), list = document.getElementById('ai-list');
+  if (list) {
+    const C = 2 * Math.PI * 52, ring = document.getElementById('ai-ring');
+    ring.style.strokeDasharray = C; ring.style.strokeDashoffset = C;
+    list.innerHTML = Q.map((x, i) => '<li><p class="q">' + x.q + '</p><p class="h">' + x.h + '</p><div class="opts" role="group" aria-label="' + x.q + '">' +
+      ['Yes','Not sure','No'].map((o, k) => '<button type="button" data-i="' + i + '" data-k="' + k + '">' + o + '</button>').join('') + '</div><p class="fix"></p></li>').join('');
+    list.addEventListener('click', e => {
+      const b = e.target.closest('button[data-i]'); if (!b) return;
+      const i = +b.dataset.i, k = +b.dataset.k; ans[i] = k;
+      const li = b.closest('li'); li.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      li.classList.toggle('gap', k > 0); li.querySelector('.fix').textContent = k === 2 ? Q[i].fix : k === 1 ? 'Not sure is normal. We check this one for you. ' + Q[i].fix : '';
+      const yes = ans.filter(a => a === 0).length, done = ans.filter(a => a !== null).length;
+      document.getElementById('ai-num').textContent = yes;
+      document.getElementById('ai-wait').textContent = done < 7 ? (7 - done) + (7 - done === 1 ? ' question' : ' questions') + ' to go.' : '';
+      const res = document.getElementById('ai-result');
+      if (done === 7) { const first = !res.classList.contains('show'); res.classList.add('show'); setTimeout(() => { ring.style.strokeDashoffset = C * (1 - yes / 7); }, first ? 350 : 0); if (first) setTimeout(() => res.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150); }
+      document.getElementById('ai-verdict').textContent = done < 7 ? (7 - done) + ' to go.' :
+        yes === 7 ? 'AI has every reason to name you. We make sure it never stops.' :
+        yes >= 5 ? 'Close. But close is how your competitor gets named first.' :
+        yes >= 3 ? 'AI is recommending someone. Right now, it isn’t you.' :
+        'You’re invisible to AI. That’s fixable, and we fix it fast.';
+    });
+  }
+}
+</script><script>
+{
+  const $ = id => document.getElementById(id), money = n => '$' + Math.round(n).toLocaleString('en-US'), num = n => Math.round(n).toLocaleString('en-US');
+  const fill = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
+  const seg = $('ts-pos'); let share = 0.10;
+  seg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); share = +b.dataset.v; update(); }));
+  function update(){
+    const s = +$('ts-search').value, job = +$('ts-job').value, now = s * share, top = s * 0.40;
+    const extraJobs = (top - now) * 0.05 * 0.25, yr = extraJobs * job * 12;
+    $('ts-search-out').textContent = num(s); $('ts-job-out').textContent = money(job);
+    $('ts-now').textContent = num(now); $('ts-top').textContent = num(top);
+    $('ts-now-bar').style.width = (now / Math.max(top, 1) * 100) + '%'; $('ts-top-bar').style.width = '100%';
+    $('ts-year').textContent = money(Math.max(0, yr));
+    $('ts-line').textContent = share >= 0.40 ? "You're already on top. Takeover keeps you there." : 'That\u2019s about ' + (Math.round(extraJobs * 10) / 10) + ' more jobs a month.';
+    $('ts-year').closest('.lv-result').querySelector('.lv-sub').textContent = share >= 0.40 ? 'a year you\u2019re already winning' : 'a year you could be missing';
+    ['ts-search','ts-job'].forEach(i => fill($(i)));
+  }
+  ['ts-search','ts-job'].forEach(i => $(i).addEventListener('input', update)); update();
+}
+</script><script>{const r=document.documentElement;let w=0;const set=()=>{if(innerWidth===w)return;w=innerWidth;requestAnimationFrame(()=>{const ph=document.querySelector(".story .phone");if(ph&&innerWidth<=960)r.style.setProperty("--pz",Math.min(.95,Math.max(.7,.78*ph.offsetWidth/233)).toFixed(3))})};set();addEventListener("resize",set);addEventListener("load",()=>{w=0;set()});}</script><script>
 {
 const root = document.getElementById('search');
 const S = [

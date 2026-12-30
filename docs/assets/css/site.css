@@ -981,3 +981,21 @@ section.mo-clients{position:relative;padding:24px 24px!important;background:line
 .mo-trust{position:absolute;z-index:1;left:20px;right:20px;bottom:16px;margin:0;text-align:center;font-size:14px;font-weight:600;color:#55555b}
 #hero>.mo-aura~div{padding-bottom:104px}
 @media(max-width:767px){.mo-trust{font-size:13px;bottom:14px}#hero>.mo-aura~div{padding-bottom:88px}}
+
+/* ── inner pages: same sage and dark treatment as the homepage ── */
+/* sage page heroes: the drifting green glow */
+section.mo-phero{position:relative;overflow:hidden}
+.mo-phero>.mo-aura~*{position:relative;z-index:1}
+
+/* dark sections: cube texture with glass rails on the outer edges of each dark run */
+body :is(section.mo-white,header.intro,section.story:not(.mo-still)){position:relative;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(31,31,33,.75) 0%,rgba(31,31,33,.45) 55%,rgba(31,31,33,0) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 64.67L0 48.5V16.17L28 0l28 16.17V48.5L28 64.67V97M28 32.33v32.34M28 32.33L0 16.17M28 32.33l28-16.16M0 80.83V97M0 0v16.17M56 80.83V97M56 0v16.17M0 80.83l28-16.16M56 80.83L28 64.67' fill='none' stroke='%23fff' stroke-opacity='.075' stroke-width='1'/%3E%3C/svg%3E") center top/56px 97px,linear-gradient(180deg,#2c2c2e 0%,#161617 100%)!important}
+body :is(section.mo-white,header.intro,section.story:not(.mo-still)):not(:is(section.mo-white,header.intro,section.story:not(.mo-still)) + *)::before,
+body :is(section.mo-white,header.intro,section.story:not(.mo-still)):not(:has(+ :is(section.mo-white,header.intro,section.story:not(.mo-still))))::after{content:""!important;display:block!important;position:absolute;left:0;right:0;height:10px;z-index:3;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.75) 22%,rgba(255,255,255,0) 44%,rgba(255,255,255,.5) 72%,rgba(255,255,255,0) 100%),linear-gradient(180deg,#e3e6de 0%,#b9bdb5 45%,#8f938c 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.18)}
+body :is(section.mo-white,header.intro,section.story:not(.mo-still)):not(:is(section.mo-white,header.intro,section.story:not(.mo-still)) + *)::before{top:0;bottom:auto}
+body :is(section.mo-white,header.intro,section.story:not(.mo-still)):not(:has(+ :is(section.mo-white,header.intro,section.story:not(.mo-still))))::after{top:auto;bottom:0;transform:scaleY(-1)}
+@media(max-width:767px){body :is(section.mo-white,header.intro,section.story:not(.mo-still))::before,body :is(section.mo-white,header.intro,section.story:not(.mo-still))::after{height:7px!important}}
+
+/* cards on sage: green corner glow and the dark gray gradient outline, like "What we do" */
+:is(.mo-prob,.mo-incc,.mo-next,.mo-bel,.mo-tool,.mo-cmp,.mo-svd ul){border:3px solid transparent!important;box-shadow:none!important;background:radial-gradient(ellipse 62% 105% at 100% 100%,rgba(95,184,63,.26),rgba(110,205,80,.12) 42%,rgba(130,238,99,.03) 75%,rgba(130,238,99,0) 100%) padding-box,linear-gradient(#f4f8ec,#f4f8ec) padding-box,linear-gradient(145deg,#77777c 0%,#2c2c2e 45%,#161617 100%) border-box!important}

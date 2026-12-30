@@ -752,3 +752,5 @@ section.mo-darkhero + .mo-sec > .mo-svd:first-child{padding-top:88px!important}
 .mo-bstats span{color:#3a4a2f!important;font-weight:500}
 .mo-cal{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 @media(max-width:899px){.mo-bstats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}.mo-bstats div{padding:16px 8px}.mo-bstats span{font-size:12.5px}.mo-cal{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.mo-bstats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:899px){.mo-bstats{grid-template-columns:1fr 1fr!important}}

@@ -927,14 +927,14 @@ section.mo-darkhero + .mo-sec > .mo-svd:first-child{padding-top:88px!important}
 .mo-glass:hover{transform:translateY(-2px) scale(1.04);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(3,2,19,.06),0 0 0 1px rgba(130,238,99,.7),0 10px 24px rgba(3,2,19,.14)}
 
 /* client logo band under the hero: dark strip with a liquid-glass rail along the top and bottom */
-section.mo-clients{position:relative;padding:46px 24px 48px!important;background:linear-gradient(180deg,#2c2c2e 0%,#161617 100%);overflow:hidden}
+section.mo-clients{position:relative;padding:24px 24px!important;background:linear-gradient(180deg,#2c2c2e 0%,#161617 100%);overflow:hidden}
 .mo-clients .mo-logos{margin-top:0}
 .mo-clients::before,.mo-clients::after,#who::before,#who::after,#plan::before,#plan::after{content:"";display:block!important;position:absolute;left:0;right:0;height:10px;pointer-events:none;
   background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.75) 22%,rgba(255,255,255,0) 44%,rgba(255,255,255,.5) 72%,rgba(255,255,255,0) 100%),linear-gradient(180deg,#e3e6de 0%,#b9bdb5 45%,#8f938c 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.18)}
 .mo-clients::before,#who::before,#plan::before{top:0}
 .mo-clients::after,#who::after,#plan::after{top:auto;bottom:0;transform:scaleY(-1)}
-@media(max-width:767px){section.mo-clients{padding:36px 20px 38px!important}.mo-clients p{font-size:13px}.mo-clients::before,.mo-clients::after,#who::before,#who::after,#plan::before,#plan::after{height:7px}}
+@media(max-width:767px){section.mo-clients{padding:18px 20px!important}.mo-clients::before,.mo-clients::after,#who::before,#who::after,#plan::before,#plan::after{height:7px}}
 
 /* homepage "What we do": four widgets, two by two */
 @media(min-width:900px){.mo-svcs4{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}.mo-svcs4 .mo-svc{padding:36px}.mo-svcs4 .mo-svc h3{margin-top:24px!important;font-size:26px}.mo-svcs4 .mo-svc p{font-size:17px}}
@@ -976,3 +976,8 @@ section.mo-clients{position:relative;padding:46px 24px 48px!important;background
 .mo-svcs4 .mo-num{position:absolute;top:26px;right:32px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:36px;line-height:1;color:#2c2c2e}
 .mo-svcs4 .mo-svc h3{padding-right:44px}
 @media(max-width:899px){.mo-svcs4 .mo-num{top:16px;right:20px;font-size:28px}}
+
+/* "Trusted by" line sits in the hero, right on top of the logo band */
+.mo-trust{position:absolute;z-index:1;left:20px;right:20px;bottom:16px;margin:0;text-align:center;font-size:14px;font-weight:600;color:#55555b}
+#hero>.mo-aura~div{padding-bottom:104px}
+@media(max-width:767px){.mo-trust{font-size:13px;bottom:14px}#hero>.mo-aura~div{padding-bottom:88px}}

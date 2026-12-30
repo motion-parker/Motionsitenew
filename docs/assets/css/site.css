@@ -452,3 +452,28 @@ section.mo-phero{padding-top:calc(var(--mo-hh) + 113px)!important}
 @media(max-width:767px){.mo-founders{grid-template-columns:1fr}.mo-founder{padding:14px 14px 22px}.mo-fphoto{aspect-ratio:4/3}.mo-fphoto img{object-position:center 25%}.mo-founder small{font-size:12.5px}.mo-founder h3{font-size:22px}.mo-founder p{font-size:15.5px}}
 section.mo-phero:has(+ .mo-shortsec){padding-bottom:24px!important}
 section.mo-shortsec{padding-top:8px!important}
+
+/* ── phone stories: self-playing, no scroll lock ── */
+html{scroll-snap-type:none!important}
+.story:not(.mo-still){height:auto!important}
+.story:not(.mo-still) .stick{position:relative!important;top:auto!important;height:auto!important;min-height:calc(100 * var(--vh) - var(--mo-hh));padding-top:24px;padding-bottom:24px}
+@media(min-width:768px){.story:not(.mo-still) .phone{width:min(362px,calc((100 * var(--vh) - 140px - var(--mo-hh)) * .515))!important}}
+.story:not(.mo-still) .phone{cursor:pointer}
+.story:not(.mo-still) .copy .cap{bottom:64px}
+.ap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;z-index:3}
+.ap-btn{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#1d1d1f;display:grid;place-items:center;cursor:pointer;padding:0}
+.ap-btn i{display:block;width:10px;height:12px;border-left:3px solid #82ee63;border-right:3px solid #82ee63}
+.ap-btn.play i{width:0;height:0;border:0;border-left:11px solid #82ee63;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.ap-seg{flex:1;display:flex;gap:5px}
+.ap-seg button{flex:1;height:22px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center}
+.ap-seg button i{display:block;width:100%;height:4px;border-radius:4px;background:rgba(3,2,19,.12);position:relative;overflow:hidden}
+.ap-seg button i::after{content:"";position:absolute;inset:0;background:#82ee63;transform:scaleX(0);transform-origin:left}
+.ap-seg button.done i::after{transform:scaleX(1)}
+.ap-seg button.on i::after{animation:apFill 5200ms linear forwards}
+.ap.paused .ap-seg button.on i::after{animation-play-state:paused}
+@keyframes apFill{to{transform:scaleX(1)}}
+@media(max-width:767px){
+  .story:not(.mo-still) .copy{height:240px!important}
+  .story:not(.mo-still) .copy .cap{top:52px;bottom:0}
+  .ap{top:6px;bottom:auto;max-width:360px;margin:0 auto}
+}

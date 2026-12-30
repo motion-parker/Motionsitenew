@@ -567,7 +567,7 @@ html{scroll-snap-type:y proximity}
 <header class="intro g">
   <div class="neon-pill-wrap mb-8"><div class="neon-pill-inner text-sm text-muted-foreground">Watch it work</div></div>
   <h2 class="text-3xl md:text-6xl font-semibold mb-6 pb-2 bg-gradient-to-br from-foreground to-foreground/60 bg-clip-text text-transparent">One lead. <em>Start to finish.</em></h2>
-  <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Follow one Bentonville homeowner from the first scroll to a five-star review. Just keep scrolling.</p>
+  <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Follow one Bentonville homeowner from the first scroll to a five-star review. Sit back and watch.</p>
 </header>
 <section class="story" id="story" aria-label="One lead moving through the Motion system">
   <div class="stick g">
@@ -741,7 +741,7 @@ html{scroll-snap-type:y proximity}
 <script>
 {
   const head = document.getElementById('moHead'), burger = document.getElementById('moBurger'), body = document.body;
-  const stories = [...document.querySelectorAll('.story:not(.mo-still)')];
+  const stories = [];
   function onScroll(){
     head.classList.toggle('scrolled', scrollY > 8);
     // slide the header away while a phone story is pinned, so it never covers the phone
@@ -770,7 +770,6 @@ const S = [
 ];
 const N = S.length, story = document.getElementById('story');
 story.style.setProperty('--n', N);
-for (let i = 0; i < N; i++) { const m = document.createElement('i'); m.className = 'snap'; m.style.top = `calc(${i} * 130 * var(--vh) + 65 * var(--vh))`; story.appendChild(m); }
 const scr = [...story.querySelectorAll('.scr')], MAP = [0,1,2,3,3,4,5,6], thread = document.getElementById('thread');
 document.getElementById('rail').innerHTML = S.map((s,i) => `<li class="${i===5?'team':''}"><i></i>${s[0]}<span>${s[1]==='Motion'?'':s[1]}</span></li>`).join('');
 document.getElementById('copy').innerHTML = S.map((s,i) => `<div class="cap"><small><b>${s[0]}</b></small><h3>${s[3]}</h3><p>${s[4]}</p><span class="out">→ ${s[5]}</span></div>`).join('');
@@ -784,19 +783,32 @@ function show(i){
   rail.forEach((e,k) => { e.classList.toggle('on', k === i); e.classList.toggle('done', k < i); });
   clock.textContent = S[i][2];
 }
-function onScroll(){
-  const r = story.getBoundingClientRect(), span = r.height - (document.querySelector('.story .stick').offsetHeight || innerHeight);
-  const p = Math.max(0, Math.min(.9999, -r.top / span));
-  show(Math.floor(p * N));
+const R = story, D = 5200;
+const ap = document.createElement('div'); ap.className = 'ap paused';
+ap.innerHTML = '<button type="button" class="ap-btn" aria-label="Pause"><i></i></button><div class="ap-seg">' + Array.from({length: N}, (_, k) => '<button type="button" aria-label="Show step ' + (k + 1) + '"><i></i></button>').join('') + '</div>';
+R.querySelector('.copy').appendChild(ap);
+const segs = [...ap.querySelectorAll('.ap-seg button')], btn = ap.querySelector('.ap-btn');
+let playing = true, inView = false;
+function sync(){ const run = playing && inView; ap.classList.toggle('paused', !run); btn.classList.toggle('play', !playing); btn.setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
+function go(i){
+  show(i);
+  segs.forEach((sg, k) => { sg.classList.toggle('done', k < i); sg.classList.toggle('on', k === i); const f = sg.firstChild; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; f.style.animationDuration = D + 'ms'; });
+  sync();
 }
-addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll);
-show(0); onScroll();
+ap.addEventListener('animationend', e => { if (e.target === segs[cur]?.firstChild) go((cur + 1) % N); });
+segs.forEach((sg, k) => sg.addEventListener('click', () => go(k)));
+btn.addEventListener('click', () => { playing = !playing; sync(); });
+R.querySelector('.phone').addEventListener('click', () => { playing = !playing; sync(); });
+R.querySelectorAll('.rail li').forEach((li, k) => { li.style.cursor = 'pointer'; li.addEventListener('click', () => go(k)); });
+new IntersectionObserver(es => { inView = es[0].isIntersecting; sync(); }, { threshold: .45 }).observe(R.querySelector('.phone'));
+R._go = go;
+go(0);
 }
 </script><script>
 {
   const go = () => { const m = location.hash.match(/^#step-(\d+)$/); if (!m) return;
-    const st = document.querySelector('.story'), mk = st && st.querySelectorAll('.snap')[+m[1]]; if (!mk) return;
-    scrollTo(0, st.offsetTop + mk.offsetTop); dispatchEvent(new Event('scroll')); };
+    const st = document.querySelector('.story:not(.mo-still)'); if (!st || !st._go) return;
+    st.querySelector('.phone').scrollIntoView({ block: 'center' }); st._go(+m[1]); };
   addEventListener('load', () => setTimeout(go, 60)); addEventListener('hashchange', go);
 }
 </script>

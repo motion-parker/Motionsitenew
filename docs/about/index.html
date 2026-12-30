@@ -681,7 +681,7 @@ html{scroll-snap-type:y proximity}
 <script>
 {
   const head = document.getElementById('moHead'), burger = document.getElementById('moBurger'), body = document.body;
-  const stories = [...document.querySelectorAll('.story:not(.mo-still)')];
+  const stories = [];
   function onScroll(){
     head.classList.toggle('scrolled', scrollY > 8);
     // slide the header away while a phone story is pinned, so it never covers the phone

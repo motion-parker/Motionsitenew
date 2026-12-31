@@ -1079,7 +1079,3 @@ body:has(.mo-head.away) .mo-pkbar{transform:translateY(calc(-100% - var(--mo-hh)
 .mo-pkbar{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:0!important}
 .mo-svchero>.mo-aura{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
 .mo-pktabs{background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(248,250,243,.74))!important;-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
-/* AI readiness on dark: solid cards, no see-through glass */
-.ai-card{background:none!important;box-shadow:none!important;padding:0!important}
-.ai-list li{background:#232325!important;box-shadow:0 0 0 1px rgba(255,255,255,.06)!important}
-.ai-list .opts button{background:#1a1a1c}

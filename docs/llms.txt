@@ -8,14 +8,14 @@ Local service businesses that want a steady, predictable flow of customers, such
 
 ## Three ways to work with us
 
-- [Blueprint](https://www.motionmarketing.agency/blueprint/): Brand and content strategy. We find your ideal customer, sharpen your brand message and give you a monthly content plan your team runs, with content pillars, a mapped-out posting calendar, written hooks and two strategy sessions a month.
-- [Growth](https://www.motionmarketing.agency/growth/): Meta ads (Facebook and Instagram), landing pages, instant text follow-up, a CRM and an AI assistant that answers and books leads, so ad clicks become booked jobs.
-- [Takeover](https://www.motionmarketing.agency/takeover/): Everything in Growth, plus a custom website, SEO and AEO so you show up in Google and AI answers, Google Business Profile management and Motion AI, which tracks your visibility and your competitors every month.
+- [Blueprint](https://www.motionmarketing.agency/services/#blueprint): Brand and content strategy. We find your ideal customer, sharpen your brand message and give you a monthly content plan your team runs, with content pillars, a mapped-out posting calendar, written hooks and two strategy sessions a month.
+- [Growth](https://www.motionmarketing.agency/services/#growth): Meta ads (Facebook and Instagram), landing pages, instant text follow-up, a CRM and an AI assistant that answers and books leads, so ad clicks become booked jobs.
+- [Takeover](https://www.motionmarketing.agency/services/#takeover): Everything in Growth, plus a custom website, SEO and AEO so you show up in Google and AI answers, Google Business Profile management and Motion AI, which tracks your visibility and your competitors every month.
 
 ## Key pages
 
 - [Home](https://www.motionmarketing.agency/): Overview of what we do, who we are and how it works
-- [Services](https://www.motionmarketing.agency/services/): Strategy, Meta ads, websites, CRM and follow-up, the AI assistant and search, explained one by one
+- [Services](https://www.motionmarketing.agency/services/): All three packages on one page, with a switcher for Blueprint, Growth and Takeover
 - [About](https://www.motionmarketing.agency/about/): Who we are, what we believe and how we work
 - [Book a discovery call](https://www.motionmarketing.agency/discovery-call/): Free call to see which package fits
 

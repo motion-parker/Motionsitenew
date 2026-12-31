@@ -1049,3 +1049,33 @@ section.mo-aboutfirst>.mo-aura i{opacity:1.35}
 section.mo-aboutfirst>.mo-aura i:nth-child(1){background:radial-gradient(closest-side,rgba(95,184,63,.42),rgba(95,184,63,.26) 35%,rgba(95,184,63,.09) 70%,rgba(95,184,63,0))!important}
 section.mo-aboutfirst>.mo-aura i:nth-child(2){background:radial-gradient(closest-side,rgba(95,184,63,.42),rgba(110,205,80,.26) 35%,rgba(130,238,99,.09) 70%,rgba(130,238,99,0))!important}
 .mo-aboutfirst .mo-founder small{color:#030213!important}
+
+/* ── one services page: package switcher ── */
+.mo-svchero{padding-bottom:40px!important}
+.mo-pkbar{position:sticky;top:var(--mo-hh);z-index:40;display:flex;justify-content:center;padding:12px 16px;background:linear-gradient(180deg,rgba(241,245,232,.92),rgba(241,245,232,.72));-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid rgba(3,2,19,.06);transition:top .3s ease}
+body:has(.mo-head.away) .mo-pkbar{top:0}
+.mo-pktabs{display:flex;gap:6px;padding:5px;border-radius:999px;width:min(640px,100%);
+  background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(255,255,255,.3));box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(3,2,19,.06),0 0 0 1px rgba(3,2,19,.08),0 8px 24px rgba(3,2,19,.08)}
+.mo-pktab{flex:1;min-width:0;border:0;cursor:pointer;font:inherit;padding:10px 12px;border-radius:999px;background:none;color:#3c3c43;display:flex;flex-direction:column;align-items:center;gap:1px;transition:background .25s,color .25s,box-shadow .25s}
+.mo-pktab b{font-size:16px;font-weight:600;color:#030213}
+.mo-pktab span{font-size:12px;color:#6e6e73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mo-pktab[aria-selected="true"]{background:linear-gradient(180deg,#2c2c2e,#161617);box-shadow:0 4px 14px rgba(3,2,19,.25),inset 0 1px 0 rgba(255,255,255,.12)}
+.mo-pktab[aria-selected="true"] b{color:#fff}
+.mo-pktab[aria-selected="true"] span{color:#82ee63}
+.mo-pktab:focus-visible{outline:2px solid #82ee63;outline-offset:2px}
+.mo-pkpanel[hidden]{display:none!important}
+section.mo-pkintro.mo-sec{padding-top:72px!important;padding-bottom:8px!important}
+.mo-pkintro h2{margin:0 0 14px}
+.mo-pkintro + section.mo-sage{padding-top:48px!important}
+@media(max-width:767px){.mo-pktab{padding:8px 6px}.mo-pktab b{font-size:15px}.mo-pktab span{font-size:11px}section.mo-pkintro.mo-sec{padding-top:48px!important}.mo-pkbar{padding:10px 12px}}
+:is(#blueprint-calculator,#growth-calculator,#takeover-calculator) .lv-life{font-size:20px;font-weight:600;letter-spacing:-.02em;color:#161617;margin-top:2px}
+:is(#blueprint-calculator,#growth-calculator,#takeover-calculator) .lv-life{font-size:18px}
+/* the switcher steps aside while a phone story is pinned, same as the header */
+.mo-pkbar{transition:transform .35s ease,top .3s ease}
+body:has(.mo-head.away) .mo-pkbar{transform:translateY(calc(-100% - var(--mo-hh)))}
+@media(max-width:767px){.mo-pktab span{display:none}.mo-pktab{padding:11px 6px}}
+.mo-pkbar.tuck{transform:translateY(calc(-100% - var(--mo-hh) - 10px));pointer-events:none}
+/* switcher floats: no band behind it, and the hero glow fades out before its bottom edge */
+.mo-pkbar{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:0!important}
+.mo-svchero>.mo-aura{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+.mo-pktabs{background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(248,250,243,.74))!important;-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}

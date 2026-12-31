@@ -1022,3 +1022,10 @@ body :is(section.mo-white,header.intro,section.story:not(.mo-still)):not(:has(+ 
 /* back-to-back dark sections (About top, Growth/Takeover intro + phone story): one flat dark so there's no seam between them */
 :is(section.mo-white,header.intro,section.story:not(.mo-still)):is(:has(+ :is(section.mo-white,header.intro,section.story:not(.mo-still))),:is(section.mo-white,header.intro,section.story:not(.mo-still)) + *):not(#_a):not(#_b):not(#_c){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 64.67L0 48.5V16.17L28 0l28 16.17V48.5L28 64.67V97M28 32.33v32.34M28 32.33L0 16.17M28 32.33l28-16.16M0 80.83V97M0 0v16.17M56 80.83V97M56 0v16.17M0 80.83l28-16.16M56 80.83L28 64.67' fill='none' stroke='%23fff' stroke-opacity='.06' stroke-width='1'/%3E%3C/svg%3E") center top/56px 97px,#1c1c1e!important}
 section.mo-abouthero.mo-white:not(#_a)::before{display:none!important;content:none!important}
+/* About: opens on the founders, bios light up word by word */
+section.mo-aboutfirst.mo-sec{padding-top:calc(var(--mo-hh) + 96px)!important}
+@media(max-width:767px){section.mo-aboutfirst.mo-sec{padding-top:calc(var(--mo-hh) + 64px)!important}}
+section.mo-aboutfirst:not(#_a)::before{display:none!important;content:none!important}
+.mo-founder > p .mo-w{color:rgba(3,2,19,.18);transition:color .45s ease}
+.mo-founder > p .mo-w.on{color:#2a2a33}
+.mo-white h1,.mo-white h1 *{background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important}

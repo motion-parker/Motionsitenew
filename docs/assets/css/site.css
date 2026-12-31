@@ -1079,5 +1079,40 @@ body:has(.mo-head.away) .mo-pkbar{transform:translateY(calc(-100% - var(--mo-hh)
 .mo-pkbar{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:0!important}
 .mo-svchero>.mo-aura{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
 .mo-pktabs{background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(248,250,243,.74))!important;-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
+/* services hero chooser */
+.mo-chooser{display:flex;flex-direction:column;gap:8px;max-width:520px;margin:8px auto 28px;text-align:left}
+.mo-chooser a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:18px;text-decoration:none;color:#030213;
+  background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.35));box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 0 0 1px rgba(3,2,19,.08),0 6px 18px rgba(3,2,19,.06);transition:transform .2s,box-shadow .2s}
+.mo-chooser a:hover{transform:translateY(-1px);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 0 0 1px rgba(130,238,99,.8),0 10px 24px rgba(3,2,19,.08)}
+.mo-chooser span{font-size:15.5px;color:#55555b}
+.mo-chooser b{font-size:16px;font-weight:600;white-space:nowrap}
+.mo-chooser b i{font-style:normal;color:#3a6600;margin-left:4px}
+/* who each package is for */
+.mo-who{display:inline-block;margin:0 auto 16px;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#2d5a12;background:rgba(130,238,99,.18);box-shadow:inset 0 0 0 1px rgba(130,238,99,.45)}
+section#bp-success.mo-sec{padding-top:8px!important}
+@media(max-width:767px){.mo-chooser a{padding:12px 14px}.mo-chooser span{font-size:14px}.mo-who{font-size:13px}}
+/* "Best for" as a plain line under the subtext, no pill */
+.mo-who{display:block!important;background:none!important;box-shadow:none!important;padding:0!important;margin:14px auto 0!important;max-width:560px;font-size:15.5px!important;font-weight:400!important;color:#6e6e73!important}
+.mo-who b{font-weight:600;color:#030213}
+/* Blueprint tab sample month: two cards per row */
+#pk-blueprint .mo-bento .t-fw,#pk-blueprint .mo-bento .t-pri{grid-column:span 3}
+@media(max-width:767px){#pk-blueprint .mo-bento .t-fw,#pk-blueprint .mo-bento .t-pri{grid-column:1/-1}}
+/* breathing room between each package intro and the dark section under it */
+section.mo-pkintro.mo-sec{padding-bottom:104px!important}
+@media(max-width:767px){section.mo-pkintro.mo-sec{padding-bottom:72px!important}}
+/* Blueprint steps on sage */
+#bp-steps.mo-sage .neon-pill-inner{background:#f4f7ee!important}
+#bp-steps.mo-sage .mo-step b{box-shadow:0 0 0 8px rgba(3,2,19,.07)}
+/* phone stories: no pause button or progress bars on screen (they keep timing the slides behind the scenes) */
+.story .ap{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;opacity:0!important;pointer-events:none!important;left:0!important;top:0!important}
+/* Blueprint sample month on sage: every card turns into a light card */
+#plan-view.mo-sage .mo-bt{background:#fff!important;box-shadow:0 0 0 1px rgba(3,2,19,.06),0 8px 24px rgba(3,2,19,.05)!important;color:#030213!important}
+#plan-view.mo-sage .mo-bt .mo-btag{color:#2d5a12!important;background:rgba(130,238,99,.25)!important}
+#plan-view.mo-sage .mo-bt p,#plan-view.mo-sage .mo-bt dt,#plan-view.mo-sage .mo-bt small{color:#6e6e73!important}
+#plan-view.mo-sage .mo-bt dd,#plan-view.mo-sage .mo-bt li,#plan-view.mo-sage .mo-bt b,#plan-view.mo-sage .mo-bt h3{color:#030213!important}
+#plan-view.mo-sage .t-fw .mo-hooks li i{color:#3a6600!important}
+#plan-view.mo-sage .mo-fine,#plan-view.mo-sage .mo-lede{color:#6e6e73}
+#plan-view.mo-sage .mo-say .no b{color:#8e8e93!important}
 /* Motion AI card stays the dark highlight card (the light sage-card style was overriding its background) */
 .mo-incc.dark{background:linear-gradient(145deg,#2c2c2e 0%,#161617 100%) padding-box,linear-gradient(145deg,#77777c 0%,#2c2c2e 45%,#161617 100%) border-box!important}
+@media(max-width:899px){.story:not(.mo-still) .copy .cap{top:6px!important}}

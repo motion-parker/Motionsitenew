@@ -1139,3 +1139,23 @@ section.mo-pkintro.mo-sec{padding-bottom:104px!important}
 .ai-nav .ai-next{margin-left:auto;padding:10px 18px;border-radius:99px;background:#030213;color:#fff}
 .ai-nav .ai-next:disabled{opacity:.35;cursor:default}
 .ai-nav button[hidden]{display:none}
+/* AI readiness progress: 7 tappable segments */
+.ai-prog .bar,.ai-prog > div{display:none}
+.ai-prog{flex-wrap:wrap}
+.ai-prog span{width:100%}
+.ai-prog [data-go]{flex:1;height:6px;border:0;padding:0;border-radius:99px;background:rgba(255,255,255,.14);cursor:pointer;transition:background .3s}
+.ai-prog [data-go].done{background:#82ee63}
+.ai-prog [data-go].now{background:#fff}
+.ai-prog [data-go]:disabled{cursor:default}
+.ai-prog{gap:6px 6px}
+.ai-prog span{margin-bottom:4px}
+.ai-prog .bar,.ai-prog > div{display:flex!important;flex:1;width:100%;gap:6px;height:auto!important;background:none!important;overflow:visible!important}
+/* AI readiness: no fix line on the cards; the fixes show with the score */
+.ai-list .fix{display:none!important}
+.ai-result.show{max-height:2000px!important}
+.ai-fixes{text-align:left;margin:4px 0 16px}
+.ai-fixes p{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#2d5a12}
+.ai-fixes ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ai-fixes li{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(3,2,19,.06)}
+.ai-fixes b{display:block;font-size:14.5px;font-weight:600;color:#030213;line-height:1.35}
+.ai-fixes span{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:#3a4a2f}

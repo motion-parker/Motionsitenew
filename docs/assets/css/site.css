@@ -1159,3 +1159,7 @@ section.mo-pkintro.mo-sec{padding-bottom:104px!important}
 .ai-fixes li{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(3,2,19,.06)}
 .ai-fixes b{display:block;font-size:14.5px;font-weight:600;color:#030213;line-height:1.35}
 .ai-fixes span{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:#3a4a2f}
+/* About "How we work": soft green gradient cards on the black section */
+.mo-how div{background:linear-gradient(145deg,rgba(130,238,99,.4) 0%,rgba(180,245,161,.18) 45%,rgba(255,255,255,.6) 100%),#f1f5e8!important;border:1px solid rgba(130,238,99,.6);box-shadow:0 8px 24px rgba(0,0,0,.25)!important}
+.mo-how b{color:#030213!important}
+.mo-how p{color:#55555b!important}

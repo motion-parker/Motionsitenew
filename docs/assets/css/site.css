@@ -1116,3 +1116,13 @@ section.mo-pkintro.mo-sec{padding-bottom:104px!important}
 /* Motion AI card stays the dark highlight card (the light sage-card style was overriding its background) */
 .mo-incc.dark{background:linear-gradient(145deg,#2c2c2e 0%,#161617 100%) padding-box,linear-gradient(145deg,#77777c 0%,#2c2c2e 45%,#161617 100%) border-box!important}
 @media(max-width:899px){.story:not(.mo-still) .copy .cap{top:6px!important}}
+/* AI readiness: soft green gradient question cards on the black section, like the team and FAQ cards */
+.ai-card{background:none!important;box-shadow:none!important;padding:0!important}
+.ai-list li{background:linear-gradient(145deg,rgba(130,238,99,.4) 0%,rgba(180,245,161,.18) 45%,rgba(255,255,255,.6) 100%),#f1f5e8!important;border:1px solid rgba(130,238,99,.6);box-shadow:0 8px 24px rgba(0,0,0,.25)!important}
+.ai-list .q{color:#030213!important}
+.ai-list .h{color:#55555b!important}
+.ai-list .opts button{background:rgba(255,255,255,.55)!important;border-color:rgba(3,2,19,.14)!important;color:#3c3c43!important}
+.ai-list .opts button.on{background:#030213!important;border-color:#030213!important;color:#fff!important}
+.ai-list .opts button[data-k="0"].on{background:#82ee63!important;border-color:#82ee63!important;color:#0b1a03!important}
+.ai-list .fix{color:#2d5a12!important;font-weight:600}
+.ai-wait{color:#a1a1a6}

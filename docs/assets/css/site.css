@@ -1079,3 +1079,5 @@ body:has(.mo-head.away) .mo-pkbar{transform:translateY(calc(-100% - var(--mo-hh)
 .mo-pkbar{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:0!important}
 .mo-svchero>.mo-aura{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
 .mo-pktabs{background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(248,250,243,.74))!important;-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
+/* Motion AI card stays the dark highlight card (the light sage-card style was overriding its background) */
+.mo-incc.dark{background:linear-gradient(145deg,#2c2c2e 0%,#161617 100%) padding-box,linear-gradient(145deg,#77777c 0%,#2c2c2e 45%,#161617 100%) border-box!important}

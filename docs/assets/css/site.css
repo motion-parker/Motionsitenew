@@ -1048,3 +1048,4 @@ section.mo-aboutfirst>.mo-aura i:nth-child(2){bottom:-10%}
 section.mo-aboutfirst>.mo-aura i{opacity:1.35}
 section.mo-aboutfirst>.mo-aura i:nth-child(1){background:radial-gradient(closest-side,rgba(95,184,63,.42),rgba(95,184,63,.26) 35%,rgba(95,184,63,.09) 70%,rgba(95,184,63,0))!important}
 section.mo-aboutfirst>.mo-aura i:nth-child(2){background:radial-gradient(closest-side,rgba(95,184,63,.42),rgba(110,205,80,.26) 35%,rgba(130,238,99,.09) 70%,rgba(130,238,99,0))!important}
+.mo-aboutfirst .mo-founder small{color:#030213!important}
